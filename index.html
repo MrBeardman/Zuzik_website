@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="cs" data-lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zuzana Vlastníková — Osobní trenérka &amp; fyzioterapeutka, Praha (Flora)</title>
+<meta name="description" content="Zuzana Vlastníková — fyzioterapeutka a osobní trenérka v Praze (Flora / Vinohrady). Pomáhám ženám posilovat a hýbat se bez bolesti — plán na míru tvému tělu." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ SVG DEFS ════════════════════════════════════════════════ -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+  <defs>
+    <symbol id="zz-seed" viewBox="0 0 240 240">
+      <path d="M 78 102 C 46 116, 32 168, 60 204 C 88 232, 130 226, 138 200 C 148 168, 132 130, 108 110 C 98 104, 88 100, 78 102 Z"/>
+    </symbol>
+    <symbol id="zz-petal" viewBox="0 0 240 240">
+      <path d="M 208 26 C 218 50, 208 78, 184 92 C 162 104, 144 100, 140 88 C 138 70, 156 46, 184 32 C 192 28, 202 24, 208 26 Z"/>
+    </symbol>
+    <symbol id="zz-blade" viewBox="0 0 240 240">
+      <path d="M 120 26 C 152 74, 152 150, 120 214 C 88 150, 88 74, 120 26 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ══ FLOATING PETALS — fixed background layer ════════════════ -->
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<!-- ══ NAV ═════════════════════════════════════════════════════ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Zuzana Vlastníková">
+      <svg class="mk motif" viewBox="0 0 240 240" aria-hidden="true">
+        <use href="#zz-seed" class="m-seed"/>
+        <use href="#zz-petal" class="m-petal"/>
+      </svg>
+      <span class="bn">Zuzana Vlastníková</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Sekce">
+      <a href="#about"><span data-l="cs">O mně</span><span data-l="en">About</span></a>
+      <a href="#how"><span data-l="cs">Jak to funguje</span><span data-l="en">How it works</span></a>
+      <a href="#packages"><span data-l="cs">Balíčky</span><span data-l="en">Packages</span></a>
+      <a href="#testimonials"><span data-l="cs">Reference</span><span data-l="en">Reviews</span></a>
+      <a href="#contact"><span data-l="cs">Kontakt</span><span data-l="en">Contact</span></a>
+      <div class="lang" role="group" aria-label="Jazyk / Language">
+        <button type="button" data-set="cs">CZ</button>
+        <button type="button" data-set="en">EN</button>
+      </div>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ══ HERO ════════════════════════════════════════════════ -->
+  <section class="section hero" id="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">
+          <svg class="mk motif" viewBox="0 0 240 240" aria-hidden="true">
+            <use href="#zz-seed" class="m-seed"/>
+            <use href="#zz-petal" class="m-petal"/>
+          </svg>
+          <span data-l="cs">Fitness <span class="slash">/</span> Fyzioterapie</span>
+          <span data-l="en">Fitness <span class="slash">/</span> Physiotherapy</span>
+        </span>
+
+        <h1>
+          <span data-l="cs">Posiluj.<span class="em">Hýbej se bez bolesti.</span></span>
+          <span data-l="en">Get strong.<span class="em">Move without pain.</span></span>
+        </h1>
+
+        <p class="hero-sub">
+          <span data-l="cs">Fyzioterapeutka a fitness trenérka v jednom — pomáhám ženám vybudovat skutečnou sílu a hýbat se bez bolesti, s plánem postaveným na tvém těle, ne na cizí šabloně.</span>
+          <span data-l="en">Physiotherapist and fitness coach in one — helping women build real strength and move without pain, with a plan built around your body, not someone else's program.</span>
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">
+            <span data-l="cs">Rezervovat konzultaci zdarma</span>
+            <span data-l="en">Book a free consultation</span>
+            <span class="arr">→</span>
+          </a>
+          <a class="btn btn-ghost" href="#packages">
+            <span data-l="cs">Zobrazit balíčky</span>
+            <span data-l="en">See packages</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-figure reveal">
+        <div class="hero-shape"></div>
+        <div class="hero-photo-wrap">
+          <img src="cheerful-young-sports-woman-with-arms-crossed.png"
+               alt="Fitness trenérka" class="hero-photo-img">
+        </div>
+        <svg class="mk motif mk-flourish" viewBox="0 0 240 240" aria-hidden="true">
+          <use href="#zz-seed" class="m-seed"/>
+          <use href="#zz-petal" class="m-petal"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WHAT WE'LL WORK ON ══════════════════════════════════ -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <span class="eyebrow reveal">
+        <span data-l="cs">Na čem budeme pracovat</span>
+        <span data-l="en">What we'll work on</span>
+      </span>
+      <h2 class="sec-title reveal">
+        <span data-l="cs">Tři věci, které <span class="it">změní</span>, jak se cítíš.</span>
+        <span data-l="en">Three things that <span class="it">change</span> how you feel.</span>
+      </h2>
+      <div class="cards">
+        <article class="card reveal">
+          <svg class="card-deco motif" viewBox="0 0 240 240" aria-hidden="true"><use href="#zz-petal" class="m-solid"/></svg>
+          <div class="idx">01</div>
+          <h3><span data-l="cs">Hýbej se bez bolesti</span><span data-l="en">Move without pain</span></h3>
+          <p><span data-l="cs">Mobilita, držení těla a každodenní pohyb, který tě přestane brzdit.</span><span data-l="en">Mobility, posture and everyday movement that stops holding you back.</span></p>
+        </article>
+        <article class="card reveal">
+          <svg class="card-deco motif" viewBox="0 0 240 240" aria-hidden="true"><use href="#zz-petal" class="m-solid"/></svg>
+          <div class="idx">02</div>
+          <h3><span data-l="cs">Buď silná a schopná</span><span data-l="en">Get strong &amp; capable</span></h3>
+          <p><span data-l="cs">Vybuduj skutečnou sílu pro život, sport i sebevědomí — na tvojí úrovni.</span><span data-l="en">Build real strength for life, sport and confidence — at your level.</span></p>
+        </article>
+        <article class="card reveal">
+          <svg class="card-deco motif" viewBox="0 0 240 240" aria-hidden="true"><use href="#zz-petal" class="m-solid"/></svg>
+          <div class="idx">03</div>
+          <h3><span data-l="cs">Zotav se a vrať se zpět</span><span data-l="en">Recover &amp; rebuild</span></h3>
+          <p><span data-l="cs">Bezpečný a vedený návrat k pohybu po porodu, operaci nebo léčbě — včetně poporodní a onkologické rehabilitace.</span><span data-l="en">A safe, guided return to movement after childbirth, surgery or treatment — including post-natal and post-oncology rehab.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ════════════════════════════════════════════════ -->
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="about-figure reveal">
+        <div class="about-shape"></div>
+        <div class="about-photo-wrap">
+          <img src="cheerful-young-sports-woman-with-arms-crossed.png"
+               alt="Zuzi" class="about-photo-img">
+        </div>
+      </div>
+
+      <div class="about-body reveal">
+        <span class="eyebrow"><span data-l="cs">O mně</span><span data-l="en">About</span></span>
+        <h2 class="sec-title">
+          <span data-l="cs">Ahoj, jsem <span class="it">Zuzi</span></span>
+          <span data-l="en">Hi, I'm <span class="it">Zuzi</span></span>
+        </h2>
+        <p data-l="cs">Jsem fyzioterapeutka a certifikovaná instruktorka fitness a pomáhám ženám hýbat se líp a být silnější — bezpečně. Ve dne pracuju jako fyzioterapeutka na <strong>gynekologicko-porodnické klinice FN Bulovka</strong>, zbytek času trénuju ženy v posilovně. A přesně v tom je ten rozdíl: tvoje tělo chápu klinicky <span class="em">a</span> zároveň vím, jak ho trénovat. Žádný stres z posilovny, žádné šablony — jen opravdové vedení postavené na tom, kde jsi.</p>
+        <p data-l="en">I'm a physiotherapist and certified fitness coach, and I help women move better and get stronger — safely. By day I work as a physio on the <strong>obstetrics &amp; gynaecology clinic at FN Bulovka</strong>; the rest of the time I coach women in the gym. That mix is the point: I understand your body clinically <span class="em">and</span> I know how to train it. No gym intimidation, no cookie-cutter plans — just real coaching built around where you are.</p>
+
+        <div class="teaser">
+          <span data-l="cs"><b>Bc. Fyzioterapie</b> — 1. LF Univerzity Karlovy · <b>Ing.</b> ČVUT FBMI · fyzioterapeutka, <b>FN Bulovka</b></span>
+          <span data-l="en"><b>BSc Physiotherapy</b> — 1st Faculty of Medicine, Charles University · <b>Ing.</b> ČVUT FBMI · physio, <b>FN Bulovka</b></span>
+        </div>
+
+        <button class="cred-toggle" id="credToggle" aria-expanded="false" aria-controls="cred">
+          <span data-l="cs">Zobrazit celou kvalifikaci a zkušenosti</span>
+          <span data-l="en">See full qualifications &amp; experience</span>
+          <span class="chev">▾</span>
+        </button>
+
+        <div class="cred" id="cred" data-open="false">
+          <div class="cred-inner">
+            <div class="cred-cols">
+              <div class="cred-group">
+                <h4><span data-l="cs">Vzdělání</span><span data-l="en">Education</span></h4>
+                <ul>
+                  <li>Ing. — Systémová integrace procesů ve zdravotnictví, ČVUT FBMI <span class="meta">(2025)</span></li>
+                  <li>Bc. — Fyzioterapie, 1. lékařská fakulta Univerzity Karlovy <span class="meta">(2023)</span></li>
+                </ul>
+              </div>
+              <div class="cred-group">
+                <h4><span data-l="cs">Praxe</span><span data-l="en">Experience</span></h4>
+                <ul>
+                  <li>Fyzioterapeutka — FN Bulovka, gynekologicko-porodnická klinika <span class="meta">(2023–dosud)</span></li>
+                  <li>Osobní trenérka — Max Fitness Flora, Praha 3 <span class="meta">(dosud)</span></li>
+                  <li>Osobní trenérka — Fit ženy Uhříněves <span class="meta">(2021–dosud)</span></li>
+                </ul>
+              </div>
+              <div class="cred-group">
+                <h4><span data-l="cs">Certifikace &amp; kurzy</span><span data-l="en">Certifications &amp; courses</span></h4>
+                <ul>
+                  <li>Instruktor fitness — rekvalifikace, Fitness Institut <span class="meta">(2022)</span></li>
+                  <li>Masérský kurz — EDUSPA, akreditace MŠMT <span class="meta">(2022)</span></li>
+                  <li>Diagnostika a terapie ramenního kloubu <span class="meta">(2024)</span></li>
+                  <li>DNS dle Koláře — úroveň A <span class="meta">(2024)</span></li>
+                  <li>Onkologická rehabilitace — rakovina prsu <span class="meta">(2024)</span></li>
+                  <li>Manuální lymfodrenáž <span class="meta">(2025)</span></li>
+                  <li>Terapie v těhotenství a po porodu <span class="meta">(2026)</span></li>
+                </ul>
+              </div>
+              <div class="cred-group langs">
+                <h4><span data-l="cs">Jazyky</span><span data-l="en">Languages</span></h4>
+                <ul>
+                  <li><span data-l="cs">Čeština — rodilá mluvčí</span><span data-l="en">Czech — native</span></li>
+                  <li><span data-l="cs">Angličtina — C1 (CAE)</span><span data-l="en">English — C1 (CAE)</span></li>
+                  <li><span data-l="cs">Španělština — B2</span><span data-l="en">Spanish — B2</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ HOW IT WORKS ═════════════════════════════════════════ -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <span class="eyebrow reveal">
+        <span data-l="cs">Jak to funguje</span>
+        <span data-l="en">How it works</span>
+      </span>
+      <h2 class="sec-title reveal">
+        <span data-l="cs">Začít je <span class="it">jednoduché.</span></span>
+        <span data-l="en">Starting is <span class="it">simple.</span></span>
+      </h2>
+
+      <div class="steps">
+        <div class="step reveal">
+          <!-- Step 1: 3 petals (just starting to bloom) -->
+          <div class="step-flower" aria-hidden="true">
+            <svg class="step-flower-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(40,40)">
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.70"/>
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.65" transform="rotate(120)"/>
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.70" transform="rotate(240)"/>
+                <circle cx="0" cy="0" r="5" fill="var(--rose-deep)" opacity="0.75"/>
+              </g>
+            </svg>
+          </div>
+          <div class="num">01</div>
+          <h3><span data-l="cs">Konzultace zdarma</span><span data-l="en">Free consultation</span></h3>
+          <p><span data-l="cs">Probereme tvé cíle, tělo i historii. Žádný tlak, žádný závazek.</span><span data-l="en">We talk through your goals, your body and any history. No pressure, no commitment.</span></p>
+        </div>
+
+        <div class="step reveal">
+          <!-- Step 2: 4 petals — every other of the 8 (alternating gaps) -->
+          <div class="step-flower" aria-hidden="true">
+            <svg class="step-flower-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(40,40)">
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.70"/>
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.65" transform="rotate(90)"/>
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.70" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.65" transform="rotate(270)"/>
+                <circle cx="0" cy="0" r="5" fill="var(--rose-deep)" opacity="0.75"/>
+              </g>
+            </svg>
+          </div>
+          <div class="num">02</div>
+          <h3><span data-l="cs">Tvůj plán</span><span data-l="en">Your plan</span></h3>
+          <p><span data-l="cs">Sestavím plán na míru tobě — trénink a volitelně i jídelníček.</span><span data-l="en">I build a plan around you — training, and nutrition if you want it.</span></p>
+        </div>
+
+        <div class="step reveal">
+          <!-- Step 3: 8 petals — full bloom -->
+          <div class="step-flower" aria-hidden="true">
+            <svg class="step-flower-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(40,40)">
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.70"/>
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.60" transform="rotate(45)"/>
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.70" transform="rotate(90)"/>
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.60" transform="rotate(135)"/>
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.70" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.60" transform="rotate(225)"/>
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.70" transform="rotate(270)"/>
+                <ellipse cx="0" cy="-20" rx="7" ry="17" fill="var(--rose)" opacity="0.60" transform="rotate(315)"/>
+                <circle cx="0" cy="0" r="5" fill="var(--rose-deep)" opacity="0.80"/>
+              </g>
+            </svg>
+          </div>
+          <div class="num">03</div>
+          <h3><span data-l="cs">Jdeme na to</span><span data-l="en">We get to work</span></h3>
+          <p><span data-l="cs">Ty se ukážeš, já tě vedu krok za krokem a plán ladíme podle pokroku.</span><span data-l="en">You show up, I guide every step, and we adjust as you progress.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PACKAGES ═════════════════════════════════════════════ -->
+  <section class="section" id="packages">
+    <div class="wrap">
+      <div class="pk-head">
+        <div class="reveal">
+          <span class="eyebrow"><span data-l="cs">Balíčky</span><span data-l="en">Packages</span></span>
+          <h2 class="sec-title">
+            <span data-l="cs">Vyber si své <span class="it">tempo.</span></span>
+            <span data-l="en">Choose your <span class="it">pace.</span></span>
+          </h2>
+        </div>
+        <p class="sec-sub reveal">
+          <span data-l="cs">Všechny balíčky se platí měsíčně, předem.</span>
+          <span data-l="en">All packages are paid monthly, in advance.</span>
+        </p>
+      </div>
+
+      <div class="free-banner reveal">
+        <svg class="fb-deco motif" viewBox="0 0 240 240" aria-hidden="true"><use href="#zz-seed" class="m-solid"/></svg>
+        <div class="fb-copy">
+          <h3><span data-l="cs">Konzultace zdarma</span><span data-l="en">Free consultation</span></h3>
+          <p><span data-l="cs">60 minut, bez závazku. Zjistíme, odkud startujeme.</span><span data-l="en">60 minutes, no commitment. Let's figure out your starting point.</span></p>
+        </div>
+        <a class="btn btn-cream" href="#contact">
+          <span data-l="cs">Rezervovat</span><span data-l="en">Book now</span>
+          <span class="arr">→</span>
+        </a>
+      </div>
+
+      <!-- Single grouped plan toggle -->
+      <div class="plan-global reveal">
+        <svg class="plan-global-petal motif" viewBox="0 0 240 240" aria-hidden="true">
+          <use href="#zz-petal" class="m-solid"/>
+        </svg>
+        <label class="plan-global-label" for="globalPlanCb">
+          <input type="checkbox" id="globalPlanCb">
+          <span class="sw"><i></i></span>
+          <div class="plan-global-text">
+            <span class="plan-global-title">
+              <span data-l="cs">+ Plán tréninku a výživy</span>
+              <span data-l="en">+ Custom training &amp; nutrition plan</span>
+            </span>
+            <span class="plan-global-sub">
+              <span data-l="cs">Individuální plán přidáme ke každému balíčku — cena závisí na balíčku</span>
+              <span data-l="en">Add an individual plan to any package — price varies by tier</span>
+            </span>
+          </div>
+        </label>
+        <div class="plan-global-badge">
+          <svg class="badge-mk motif" viewBox="0 0 240 240" aria-hidden="true"><use href="#zz-seed" class="m-solid"/></svg>
+          <span data-l="cs">Volitelné</span><span data-l="en">Optional</span>
+        </div>
+      </div>
+
+      <div class="tiers">
+        <!-- Tier 1 -->
+        <article class="tier reveal" data-month="4400" data-addon="1500">
+          <div>
+            <div class="tier-name"><span data-l="cs">Vybuduj návyk</span><span data-l="en">Build the habit</span></div>
+            <div class="tier-freq"><span data-l="cs">1× týdně · osobně</span><span data-l="en">1× / week · in person</span></div>
+          </div>
+          <div class="tier-rate"><span class="num">1 100</span><span class="per">Kč&nbsp;/&nbsp;<span data-l="cs">lekce</span><span data-l="en">lesson</span></span></div>
+          <div class="tier-month"><span class="total">4 400 Kč</span> / <span data-l="cs">měsíc</span><span data-l="en">month</span></div>
+          <div class="tier-addon-note">
+            <span data-l="cs">+ plán tréninku a výživy <span style="color:var(--rose-deep);font-weight:600">+1 500 Kč</span></span>
+            <span data-l="en">+ training &amp; nutrition plan <span style="color:var(--rose-deep);font-weight:600">+1 500 Kč</span></span>
+          </div>
+          <div class="tier-foot">
+            <span data-l="cs">Osobně v Max Fitness Flora, Praha 3. Platba měsíčně předem.</span>
+            <span data-l="en">In person at Max Fitness Flora, Praha 3. Billed monthly in advance.</span>
+          </div>
+        </article>
+
+        <!-- Tier 2 — featured -->
+        <article class="tier featured reveal" data-month="8000" data-addon="1000">
+          <svg class="tier-deco motif" viewBox="0 0 240 240" aria-hidden="true"><use href="#zz-petal" class="m-solid"/></svg>
+          <div>
+            <div class="tier-name"><span data-l="cs">Najdi svůj rytmus</span><span data-l="en">Find your rhythm</span></div>
+            <div class="tier-freq"><span data-l="cs">2× týdně · osobně + kontroly</span><span data-l="en">2× / week · in person + check-ins</span></div>
+          </div>
+          <div class="tier-rate"><span class="num">1 000</span><span class="per">Kč&nbsp;/&nbsp;<span data-l="cs">lekce</span><span data-l="en">lesson</span></span></div>
+          <div class="tier-month"><span class="total">8 000 Kč</span> / <span data-l="cs">měsíc</span><span data-l="en">month</span></div>
+          <div class="tier-addon-note">
+            <span data-l="cs">+ plán tréninku a výživy <span style="color:var(--rose-deep);font-weight:600">+1 000 Kč</span></span>
+            <span data-l="en">+ training &amp; nutrition plan <span style="color:var(--rose-deep);font-weight:600">+1 000 Kč</span></span>
+          </div>
+          <div class="tier-foot">
+            <span data-l="cs">Osobně v Max Fitness Flora, Praha 3. Platba měsíčně předem.</span>
+            <span data-l="en">In person at Max Fitness Flora, Praha 3. Billed monthly in advance.</span>
+          </div>
+        </article>
+
+        <!-- Tier 3 -->
+        <article class="tier reveal" data-month="10800" data-addon="500">
+          <div class="badge value">
+            <svg class="badge-mk motif" viewBox="0 0 240 240" aria-hidden="true"><use href="#zz-seed" class="m-solid"/></svg>
+            <span data-l="cs">Nejlepší cena</span><span data-l="en">Best value</span>
+          </div>
+          <div>
+            <div class="tier-name"><span data-l="cs">Naplno</span><span data-l="en">All in</span></div>
+            <div class="tier-freq"><span data-l="cs">3× týdně · osobně + kontroly</span><span data-l="en">3× / week · in person + check-ins</span></div>
+          </div>
+          <div class="tier-rate"><span class="num">900</span><span class="per">Kč&nbsp;/&nbsp;<span data-l="cs">lekce</span><span data-l="en">lesson</span></span></div>
+          <div class="tier-month"><span class="total">10 800 Kč</span> / <span data-l="cs">měsíc</span><span data-l="en">month</span></div>
+          <div class="tier-addon-note">
+            <span data-l="cs">+ plán tréninku a výživy <span style="color:var(--rose-deep);font-weight:600">+500 Kč</span></span>
+            <span data-l="en">+ training &amp; nutrition plan <span style="color:var(--rose-deep);font-weight:600">+500 Kč</span></span>
+          </div>
+          <div class="tier-foot">
+            <span data-l="cs">Osobně v Max Fitness Flora, Praha 3. Platba měsíčně předem.</span>
+            <span data-l="en">In person at Max Fitness Flora, Praha 3. Billed monthly in advance.</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIALS ══════════════════════════════════════════ -->
+  <section class="section" id="testimonials">
+    <div class="wrap">
+      <span class="eyebrow reveal"><span data-l="cs">Reference</span><span data-l="en">Reviews</span></span>
+      <h2 class="sec-title reveal">
+        <span data-l="cs">Co říkají <span class="it">klientky.</span></span>
+        <span data-l="en">What clients <span class="it">say.</span></span>
+      </h2>
+      <div class="quotes">
+        <figure class="quote reveal">
+          <svg class="mk motif" viewBox="0 0 240 240" aria-hidden="true"><use href="#zz-seed" class="m-seed"/><use href="#zz-petal" class="m-petal"/></svg>
+          <blockquote>
+            <span data-l="cs">„Lorem ipsum dolor sit amet, consectetur adipiscing elit. Konečně trénink, který bere ohled na moje tělo."</span>
+            <span data-l="en">"Lorem ipsum dolor sit amet, consectetur adipiscing elit — finally training that respects my body."</span>
+          </blockquote>
+          <figcaption class="who">
+            <span class="avatar">T</span>
+            <span><span class="nm">Tereza</span><br><span class="tg" data-l="cs">po porodu</span><span class="tg" data-l="en">post-natal</span></span>
+          </figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <svg class="mk motif" viewBox="0 0 240 240" aria-hidden="true"><use href="#zz-seed" class="m-seed"/><use href="#zz-petal" class="m-petal"/></svg>
+          <blockquote>
+            <span data-l="cs">„Ut enim ad minim veniam, quis nostrud. Jsem silnější než kdy dřív a nic mě nebolí."</span>
+            <span data-l="en">"Ut enim ad minim veniam, quis nostrud — I'm stronger than I've ever been and nothing hurts."</span>
+          </blockquote>
+          <figcaption class="who">
+            <span class="avatar">L</span>
+            <span><span class="nm">Lucie</span><br><span class="tg" data-l="cs">síla</span><span class="tg" data-l="en">strength</span></span>
+          </figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <svg class="mk motif" viewBox="0 0 240 240" aria-hidden="true"><use href="#zz-seed" class="m-seed"/><use href="#zz-petal" class="m-petal"/></svg>
+          <blockquote>
+            <span data-l="cs">„Duis aute irure dolor in reprehenderit. Zuzka opravdu ví, co dělá."</span>
+            <span data-l="en">"Duis aute irure dolor in reprehenderit — Zuzka actually knows what she's doing."</span>
+          </blockquote>
+          <figcaption class="who">
+            <span class="avatar">M</span>
+            <span><span class="nm">Markéta</span><br><span class="tg" data-l="cs">bolesti zad</span><span class="tg" data-l="en">back pain</span></span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="ph-note reveal"><span data-l="cs">Ukázkové reference — skutečné citace doplníme</span><span data-l="en">Placeholder reviews — real quotes to follow</span></p>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ═══════════════════════════════════════════════ -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <span class="eyebrow reveal"><span data-l="cs">Kontakt</span><span data-l="en">Contact</span></span>
+      <h2 class="sec-title reveal">
+        <span data-l="cs">Pojďme <span class="it">začít.</span></span>
+        <span data-l="en">Let's <span class="it">start.</span></span>
+      </h2>
+      <div class="contact-grid">
+        <div class="contact-cta reveal">
+          <p class="sec-sub" style="margin-top:0">
+            <span data-l="cs">Rezervuj si konzultaci zdarma, nebo napiš zprávu a ozvu se ti.</span>
+            <span data-l="en">Book your free consultation, or send a message and I'll get back to you.</span>
+          </p>
+          <a class="btn btn-primary" href="mailto:zuzana.vlastnikova@gmail.com?subject=Konzultace%20zdarma">
+            <span data-l="cs">Rezervovat konzultaci zdarma</span>
+            <span data-l="en">Book free consultation</span>
+            <span class="arr">→</span>
+          </a>
+          <div class="contact-direct">
+            <a href="tel:+420777002386"><span class="lbl">Telefon</span><span class="val">+420&nbsp;777&nbsp;002&nbsp;386</span></a>
+            <a href="mailto:zuzana.vlastnikova@gmail.com"><span class="lbl">E-mail</span><span class="val">zuzana.vlastnikova@gmail.com</span></a>
+            <a href="https://instagram.com/zuzi_moves" target="_blank" rel="noopener"><span class="lbl">Instagram</span><span class="val">@zuzi_moves</span></a>
+          </div>
+        </div>
+
+        <form class="form reveal" id="contactForm" novalidate>
+          <div class="field">
+            <label for="f-name"><span data-l="cs">Jméno</span><span data-l="en">Name</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-phone"><span data-l="cs">Telefon</span><span data-l="en">Phone</span></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="f-goal"><span data-l="cs">Tvůj cíl (krátce)</span><span data-l="en">Your goal (short)</span></label>
+            <input id="f-goal" name="goal" type="text">
+          </div>
+          <div class="field full">
+            <label for="f-msg"><span data-l="cs">Zpráva</span><span data-l="en">Message</span></label>
+            <textarea id="f-msg" name="message"></textarea>
+          </div>
+          <div class="submit-row">
+            <button class="btn btn-primary" type="submit">
+              <span data-l="cs">Odeslat</span><span data-l="en">Send</span>
+              <span class="arr">→</span>
+            </button>
+            <span class="form-note"><span data-l="cs">Ozvu se do 24 hodin.</span><span data-l="en">I'll reply within 24 hours.</span></span>
+          </div>
+          <div class="form-ok" id="formOk">
+            <svg class="mk motif" viewBox="0 0 240 240" aria-hidden="true"><use href="#zz-seed" class="m-seed"/><use href="#zz-petal" class="m-petal"/></svg>
+            <span data-l="cs">Děkuju! Tvoje zpráva je na cestě — brzy se ti ozvu.</span>
+            <span data-l="en">Thank you! Your message is on its way — I'll be in touch soon.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top" aria-label="Zuzana Vlastníková">
+        <svg class="mk motif" viewBox="0 0 240 240" aria-hidden="true"><use href="#zz-seed" class="m-seed"/><use href="#zz-petal" class="m-petal"/></svg>
+        <span class="bn">Zuzana Vlastníková</span>
+      </a>
+      <div class="f-role">Movement Specialist</div>
+    </div>
+    <div>
+      <h5><span data-l="cs">Spojení</span><span data-l="en">Contact</span></h5>
+      <ul>
+        <li><a href="tel:+420777002386">+420&nbsp;777&nbsp;002&nbsp;386</a></li>
+        <li><a href="mailto:zuzana.vlastnikova@gmail.com">zuzana.vlastnikova@gmail.com</a></li>
+        <li><a href="https://instagram.com/zuzi_moves" target="_blank" rel="noopener">@zuzi_moves</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5><span data-l="cs">Kde trénujeme</span><span data-l="en">Where we train</span></h5>
+      <p class="f-loc">
+        <span data-l="cs">Osobní trenérka Praha — trénink probíhá v <b>Max Fitness Flora, Praha 3</b> (Flora / Vinohrady). Vybrané klientky také Fit ženy Uhříněves.</span>
+        <span data-l="en">Personal trainer in Prague — training at <b>Max Fitness Flora, Praha 3</b> (Flora / Vinohrady). Select clients also at Fit ženy Uhříněves.</span>
+      </p>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year">2026</span> Zuzana Vlastníková</span>
+      <span><span data-l="cs">Fyzioterapie · Osobní trénink · Regenerace</span><span data-l="en">Physiotherapy · Personal training · Recovery</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

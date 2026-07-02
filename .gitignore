@@ -1,0 +1,9 @@
+# Design/brand export artifacts (not part of the site)
+design_extracted/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/
