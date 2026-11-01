@@ -1,0 +1,267 @@
+---
+/**
+ * The page atmosphere (docs/BRAND.md "Atmosphere"):
+ *  1. glows   – four large, soft colour fields (rose, stone, warm white) that drift on long loops behind
+ *               everything, fixed to the viewport. Pre-blurred radial gradients, transform-only: no filter cost.
+ *  2. drift   – Zuzka's seed / petal / blade motifs scattered along the whole page, each floating on its own
+ *               slow loop with a little scroll parallax (scripts/atmosphere.ts).
+ *  3. thread  – one thin rose line that runs down the page margin and swoops across between sections, drawn
+ *               as you scroll, with a small seed travelling at its tip (scripts/atmosphere.ts).
+ *  4. grain   – a static paper grain over the glows.
+ * Everything is decorative (aria-hidden), pauses for reduced motion and never reacts to the cursor.
+ */
+import { MOTIFS } from '../data/motifs';
+
+// Deterministic scatter so every build looks the same (no Math.random on the server).
+const kinds = ['seed', 'petal', 'blade'] as const;
+const drift = Array.from({ length: 26 }, (_, i) => {
+  const r = (n: number) => {
+    const x = Math.sin((i + 1) * 9301 + n * 49297) * 233280;
+    return x - Math.floor(x);
+  };
+  const side = i % 2 === 0 ? r(1) * 24 : 76 + r(1) * 24; // keep them to the sides, away from the text column
+  return {
+    kind: kinds[i % 3],
+    x: side.toFixed(1),
+    // phones: the text column is nearly full width, so motifs hug the very edge (partly off screen)
+    xm: (i % 2 === 0 ? -9 + r(1) * 7 : 91 + r(1) * 6).toFixed(1),
+    y: ((i / 26) * 96 + r(2) * 3 + 1).toFixed(2),
+    w: Math.round(34 + r(3) * 90),
+    rot: Math.round(r(4) * 360),
+    dur: (22 + r(5) * 20).toFixed(1),
+    delay: (-r(6) * 30).toFixed(1),
+    depth: ((r(7) - 0.5) * 0.16).toFixed(3),
+    style: r(8) > 0.55 ? 'line' : 'fill',
+    anim: i % 3 === 0 ? 'bob' : 'sway',
+  };
+});
+---
+
+<div class="zz-atmo" aria-hidden="true">
+  <div class="zz-glow zz-glow--1"></div>
+  <div class="zz-glow zz-glow--2"></div>
+  <div class="zz-glow zz-glow--3"></div>
+  <div class="zz-glow zz-glow--4"></div>
+  <div class="zz-grain"></div>
+</div>
+
+<div class="zz-drift" aria-hidden="true" data-drift>
+  {drift.map((m) => (
+    <span
+      class:list={['zz-float', `zz-float--${m.anim}`, `zz-float--${m.style}`]}
+      style={`--x:${m.x}%;--xm:${m.xm}%;--y:${m.y}%;--w:${m.w}px;--rot:${m.rot}deg;--dur:${m.dur}s;--delay:${m.delay}s;--depth:${m.depth}`}
+    >
+      <svg viewBox="0 0 240 240">
+        <path d={MOTIFS[m.kind]} />
+      </svg>
+    </span>
+  ))}
+</div>
+
+<svg class="zz-thread" aria-hidden="true" data-thread>
+  <path class="zz-thread__ghost" />
+  <path class="zz-thread__line" />
+  <g class="zz-thread__tip">
+    <circle r="9" class="zz-thread__halo"></circle>
+    <circle r="3.2"></circle>
+  </g>
+</svg>
+
+<style is:global>
+  .zz-atmo {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    pointer-events: none;
+    background: var(--cream);
+  }
+  .zz-glow {
+    position: absolute;
+    width: 72vmax;
+    height: 72vmax;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .zz-glow--1 {
+    left: -24vmax;
+    top: -26vmax;
+    background: radial-gradient(closest-side, rgb(176 131 122 / 0.2), rgb(176 131 122 / 0.07) 55%, transparent);
+    animation: zz-glow-a 46s var(--ease-io) infinite alternate;
+  }
+  .zz-glow--2 {
+    right: -30vmax;
+    top: 6vh;
+    background: radial-gradient(closest-side, rgb(180 180 176 / 0.34), rgb(180 180 176 / 0.1) 55%, transparent);
+    animation: zz-glow-b 58s var(--ease-io) infinite alternate;
+  }
+  .zz-glow--3 {
+    left: 10vw;
+    bottom: -40vmax;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.3) 55%, transparent);
+    animation: zz-glow-c 52s var(--ease-io) infinite alternate;
+  }
+  .zz-glow--4 {
+    right: 4vw;
+    bottom: -20vmax;
+    width: 50vmax;
+    height: 50vmax;
+    background: radial-gradient(closest-side, rgb(176 131 122 / 0.16), transparent);
+    animation: zz-glow-a 64s var(--ease-io) -20s infinite alternate-reverse;
+  }
+  @keyframes zz-glow-a {
+    to {
+      transform: translate(18vw, 22vh) scale(1.12);
+    }
+  }
+  @keyframes zz-glow-b {
+    to {
+      transform: translate(-22vw, 30vh) scale(0.9);
+    }
+  }
+  @keyframes zz-glow-c {
+    to {
+      transform: translate(26vw, -18vh) scale(1.15);
+    }
+  }
+  .zz-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.32;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .08 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* motifs along the page */
+  .zz-drift {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .zz-float {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--w);
+    translate: 0 calc(var(--sy, 0) * var(--depth) * 1px);
+  }
+  @media (max-width: 600px) {
+    .zz-float {
+      left: var(--xm);
+      width: calc(var(--w) * 0.6);
+      height: calc(var(--w) * 0.6);
+    }
+  }
+  .zz-float.is-clear {
+    display: none;
+  }
+  .zz-float svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    rotate: var(--rot);
+  }
+  .zz-float--fill path {
+    fill: var(--stone);
+    opacity: 0.17;
+  }
+  .zz-float--line path {
+    fill: none;
+    stroke: var(--rose);
+    stroke-width: 2.4;
+    opacity: 0.32;
+    vector-effect: non-scaling-stroke;
+  }
+  .zz-float--sway svg {
+    animation: zz-sway var(--dur) var(--ease-io) var(--delay) infinite alternate;
+  }
+  .zz-float--bob svg {
+    animation: zz-bob var(--dur) var(--ease-io) var(--delay) infinite alternate;
+  }
+  @keyframes zz-sway {
+    from {
+      transform: translateX(-18px) rotate(-6deg) scale(1);
+    }
+    to {
+      transform: translateX(18px) rotate(9deg) scale(1.05);
+    }
+  }
+  @keyframes zz-bob {
+    from {
+      transform: translateY(-16px) rotate(4deg) scale(0.97);
+    }
+    to {
+      transform: translateY(16px) rotate(-7deg) scale(1.03);
+    }
+  }
+
+  /* the thread */
+  .zz-thread {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .zz-thread path {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .zz-thread__ghost {
+    stroke: var(--rose);
+    stroke-width: 1;
+    opacity: 0.12;
+    stroke-dasharray: 2 7;
+  }
+  .zz-thread__line {
+    stroke: var(--rose);
+    stroke-width: 1.4;
+    opacity: 0.75;
+  }
+  .zz-thread__tip {
+    fill: var(--rose);
+    opacity: 0;
+    transition: opacity 600ms var(--ease-out);
+  }
+  .zz-thread.is-ready .zz-thread__tip {
+    opacity: 1;
+  }
+  .zz-thread__halo {
+    fill: var(--rose-glow);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: zz-halo var(--breath) var(--ease-io) infinite;
+  }
+  @keyframes zz-halo {
+    0%,
+    100% {
+      transform: scale(0.6);
+      opacity: 0.4;
+    }
+    50% {
+      transform: scale(1.5);
+      opacity: 0.9;
+    }
+  }
+  @media (max-width: 760px) {
+    .zz-float {
+      opacity: 0.7;
+    }
+    .zz-thread__line {
+      opacity: 0.55;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zz-glow,
+    .zz-float svg,
+    .zz-thread__halo {
+      animation: none !important;
+    }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+/**
+ * Zuzka's three organic motifs from the first site: seed, petal and blade (240×240 artboard).
+ * `mark` = seed + petal together, the brand mark.
+ */
+interface Props {
+  kind: 'seed' | 'petal' | 'blade' | 'mark';
+  class?: string;
+  style?: string;
+}
+import { MOTIFS as PATHS } from '../../data/motifs';
+const { kind, class: cls, style } = Astro.props;
+---
+
+<svg class={cls} style={style} viewBox="0 0 240 240" aria-hidden="true">
+  {kind === 'mark' ? (
+    <>
+      <path class="zz-mark-seed" d={PATHS.seed} />
+      <path class="zz-mark-petal" d={PATHS.petal} />
+    </>
+  ) : (
+    <path d={PATHS[kind]} />
+  )}
+</svg>

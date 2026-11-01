@@ -1,0 +1,180 @@
+---
+/**
+ * "Začít je jednoduché." – four steps on one line. The line draws itself from step to step as the
+ * section comes into view, and every step's seed fills when the line reaches it.
+ */
+import { pick, type Lang } from '../../i18n';
+import home from '../../i18n/home.json';
+import Heading from '../ui/Heading.astro';
+import Kicker from '../ui/Kicker.astro';
+import Motif from '../ui/Motif.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = pick(home, lang).process;
+---
+
+<section class="zz-section zz-process" id="jak-to-funguje" data-section>
+  <div class="zz-wrap">
+    <div class="zz-process__head">
+      <Kicker text={t.kicker} />
+      <Heading text={t.title} />
+    </div>
+    <ol class="zz-process__steps" data-inview style={`--n:${t.steps.length}`}>
+      <li class="zz-process__rail" aria-hidden="true" role="presentation">
+        <span></span>
+      </li>
+      {t.steps.map((s, i) => (
+        <li class="zz-process__step" style={`--i:${i}`}>
+          <span class="zz-process__node" aria-hidden="true">
+            <Motif kind="seed" />
+          </span>
+          <span class="zz-process__n">0{i + 1}</span>
+          <h3 class="zz-process__title">{s.title}</h3>
+          <p class="zz-process__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style is:global>
+  .zz-process__head {
+    text-align: center;
+  }
+  .zz-process__head .zz-kicker {
+    justify-content: center;
+  }
+  .zz-process__steps {
+    --step: 700ms;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 28px;
+    margin: clamp(56px, 7vw, 96px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .zz-process__rail {
+    position: absolute;
+    left: calc(100% / var(--n) / 2);
+    right: calc(100% / var(--n) / 2);
+    top: 27px;
+    height: 1px;
+    background: var(--hair);
+  }
+  .zz-process__rail span {
+    position: absolute;
+    inset: 0;
+    background: var(--rose);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform calc(var(--step) * 3) var(--ease-io) 300ms;
+  }
+  .zz-process__steps.is-in .zz-process__rail span {
+    transform: none;
+  }
+  .zz-process__step {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    text-align: center;
+  }
+  .zz-process__node {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--cream);
+    box-shadow: inset 0 0 0 1px var(--hair);
+    transition: box-shadow 600ms var(--ease-out);
+    transition-delay: calc(300ms + var(--i) * var(--step));
+  }
+  .zz-process__node svg {
+    width: 28px;
+    fill: var(--stone);
+    scale: 0.6;
+    transition:
+      fill 600ms var(--ease-out),
+      scale 700ms var(--ease-out);
+    transition-delay: calc(300ms + var(--i) * var(--step));
+  }
+  .zz-process__steps.is-in .zz-process__node {
+    box-shadow: inset 0 0 0 1px var(--rose);
+  }
+  .zz-process__steps.is-in .zz-process__node svg {
+    fill: var(--rose);
+    scale: 1;
+  }
+  .zz-process__n {
+    margin-top: 22px;
+    font-family: var(--display);
+    font-style: italic;
+    color: var(--rose-ink);
+  }
+  .zz-process__title {
+    margin: 6px 0 0;
+    font-family: var(--display);
+    font-weight: 380;
+    font-size: clamp(24px, 2.2vw, 30px);
+    line-height: 1.15;
+  }
+  .zz-process__text {
+    max-width: 30ch;
+    margin: 12px 0 0;
+    font-size: 15.5px;
+    color: var(--ink-70);
+  }
+  .js .zz-process__step > :not(.zz-process__node) {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 900ms var(--ease-out);
+    transition-delay: calc(420ms + var(--i) * var(--step));
+  }
+  .js .zz-process__steps.is-in .zz-process__step > * {
+    opacity: 1;
+    transform: none;
+  }
+  @media (max-width: 860px) {
+    .zz-process__head {
+      text-align: left;
+    }
+    .zz-process__head .zz-kicker {
+      justify-content: flex-start;
+    }
+    .zz-process__steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 34px;
+    }
+    .zz-process__rail {
+      left: 27px;
+      right: auto;
+      top: 28px;
+      bottom: 28px;
+      width: 1px;
+      height: auto;
+    }
+    .zz-process__rail span {
+      transform-origin: top;
+      transform: scaleY(0);
+    }
+    .zz-process__step {
+      grid-template-columns: 56px 1fr;
+      column-gap: 22px;
+      justify-items: start;
+      text-align: left;
+    }
+    .zz-process__node {
+      grid-row: span 3;
+    }
+    .zz-process__n {
+      margin-top: 4px;
+    }
+  }
+</style>

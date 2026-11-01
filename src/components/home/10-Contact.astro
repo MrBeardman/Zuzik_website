@@ -1,0 +1,170 @@
+---
+/** Contact: the direct ways (phone, email, Instagram) and the two places she trains. */
+import { pick, type Lang } from '../../i18n';
+import home from '../../i18n/home.json';
+import chrome from '../../i18n/chrome.json';
+import Heading from '../ui/Heading.astro';
+import Kicker from '../ui/Kicker.astro';
+import Arrow from '../ui/Arrow.astro';
+import Motif from '../ui/Motif.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = pick(home, lang).contact;
+const c = pick(chrome, lang);
+const rows = [
+  { label: t.phone, value: c.phone, href: c.phoneHref },
+  { label: t.email, value: c.email, href: `mailto:${c.email}` },
+  { label: t.instagram, value: c.instagram, href: c.instagramHref, ext: true },
+];
+---
+
+<section class="zz-section zz-contact" id="kontakt" data-section>
+  <div class="zz-wrap zz-contact__grid">
+    <div>
+      <Kicker text={t.kicker} />
+      <Heading text={t.title} class="zz-h2 zz-contact__title" />
+      <p class="zz-lead" data-reveal style="--d:2">
+        {t.lead}
+      </p>
+      <a class="zz-btn zz-contact__cta" href="#zacit" data-reveal style="--d:3">
+        {c.cta}
+        <Arrow />
+      </a>
+      <Motif kind="mark" class="zz-contact__mark" />
+    </div>
+    <div class="zz-contact__list">
+      {rows.map((r, i) => (
+        <a
+          class="zz-contact__row"
+          href={r.href}
+          target={r.ext ? '_blank' : undefined}
+          rel={r.ext ? 'noopener' : undefined}
+          data-reveal
+          style={`--d:${i + 1}`}
+        >
+          <span class="zz-contact__label">{r.label}</span>
+          <span class="zz-contact__value">{r.value}</span>
+          <span class="zz-contact__go" aria-hidden="true">
+            <Arrow />
+          </span>
+        </a>
+      ))}
+      <div class="zz-contact__row zz-contact__row--static" data-reveal style="--d:4">
+        <span class="zz-contact__label">{t.where}</span>
+        <span class="zz-contact__places">
+          {t.places.map((p) => (
+            <span>{p}</span>
+          ))}
+        </span>
+      </div>
+      <p class="zz-contact__reply" data-reveal="fade" style="--d:5">
+        {t.reply}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .zz-contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 7vw, 110px);
+    align-items: start;
+  }
+  .zz-contact__title {
+    font-size: clamp(48px, 7vw, 104px);
+  }
+  .zz-contact__cta {
+    margin-top: 34px;
+  }
+  .zz-contact__mark {
+    width: 120px;
+    margin-top: 56px;
+    animation: zz-sway 12s var(--ease-io) infinite alternate;
+  }
+  .zz-contact__mark .zz-mark-seed {
+    fill: var(--ink);
+  }
+  .zz-contact__mark .zz-mark-petal {
+    fill: var(--rose);
+  }
+  .zz-contact__list {
+    border-top: 1px solid var(--hair);
+  }
+  .zz-contact__row {
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 4px;
+    border-bottom: 1px solid var(--hair);
+    text-decoration: none;
+    transition: padding 600ms var(--ease-out);
+  }
+  .zz-contact__label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-55);
+  }
+  .zz-contact__value {
+    font-family: var(--display);
+    font-size: clamp(22px, 2.4vw, 32px);
+    font-weight: 350;
+    overflow-wrap: anywhere;
+  }
+  .zz-contact__go {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--hair);
+    transition:
+      background-color var(--t-mid) var(--ease-out),
+      color var(--t-mid) var(--ease-out),
+      transform var(--t-mid) var(--ease-out);
+  }
+  @media (hover: hover) {
+    a.zz-contact__row:hover {
+      padding-left: 14px;
+    }
+    a.zz-contact__row:hover .zz-contact__go {
+      background: var(--rose);
+      color: var(--paper);
+      transform: rotate(-45deg);
+    }
+  }
+  .zz-contact__places {
+    display: grid;
+    gap: 4px;
+    font-family: var(--display);
+    font-size: clamp(19px, 1.8vw, 24px);
+  }
+  .zz-contact__reply {
+    margin: 22px 0 0;
+    font-size: 14px;
+    color: var(--ink-55);
+  }
+  @media (max-width: 900px) {
+    .zz-contact__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .zz-contact__mark {
+      display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .zz-contact__row {
+      grid-template-columns: 1fr auto;
+      gap: 6px 16px;
+    }
+    .zz-contact__label {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

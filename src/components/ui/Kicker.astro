@@ -1,0 +1,11 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+}
+const { text, class: cls } = Astro.props;
+---
+
+<p class:list={['zz-kicker', cls]} data-reveal="fade">
+  {text}
+</p>

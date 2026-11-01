@@ -1,0 +1,42 @@
+{
+  "cs": {
+    "name": "Zuzana Vlastníková",
+    "role": "Fyzioterapie & fitness",
+    "skip": "Přeskočit na obsah",
+    "nav": [
+      { "href": "#pro-koho", "label": "S čím pomůžu" },
+      { "href": "#o-mne", "label": "O mně" },
+      { "href": "#jak-to-funguje", "label": "Jak to funguje" },
+      { "href": "#balicky", "label": "Balíčky" },
+      { "href": "#kontakt", "label": "Kontakt" }
+    ],
+    "cta": "Konzultace zdarma",
+    "menu": "Menu",
+    "close": "Zavřít",
+    "langLabel": "Jazyk",
+    "phone": "+420 777 002 386",
+    "phoneHref": "tel:+420777002386",
+    "email": "zuzana.vlastnikova@gmail.com",
+    "instagram": "@zuzi_moves",
+    "instagramHref": "https://instagram.com/zuzi_moves",
+    "footer": "Pohyb s péčí fyzioterapeutky a silou trenérky.",
+    "rights": "Všechna práva vyhrazena."
+  },
+  "en": {
+    "role": "Physiotherapy & fitness",
+    "skip": "Skip to content",
+    "nav": [
+      { "href": "#pro-koho", "label": "How I help" },
+      { "href": "#o-mne", "label": "About" },
+      { "href": "#jak-to-funguje", "label": "How it works" },
+      { "href": "#balicky", "label": "Packages" },
+      { "href": "#kontakt", "label": "Contact" }
+    ],
+    "cta": "Free consultation",
+    "menu": "Menu",
+    "close": "Close",
+    "langLabel": "Language",
+    "footer": "Movement with a physiotherapist's care and a coach's strength.",
+    "rights": "All rights reserved."
+  }
+}

@@ -1,0 +1,215 @@
+---
+/**
+ * "Klinické oko. Trenérské ruce." – the one dark band of the page. A sticky arch on the left holds three
+ * photos that cross-fade as the three statements on the right scroll through the middle of the viewport;
+ * a thin progress line beside the statements fills with them. On phones the statements simply stack.
+ */
+import { pick, type Lang } from '../../i18n';
+import home from '../../i18n/home.json';
+import Heading from '../ui/Heading.astro';
+import Kicker from '../ui/Kicker.astro';
+import Photo from '../ui/Photo.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = pick(home, lang).why;
+const motifs = ['seed', 'blade', 'petal'] as const;
+// workshop photos (Feb 2026); the clients agreed to be photographed (STATUS.md)
+const shots = ['/img/zuzi-coaching.webp', '/img/zuzi-workshop-balance.webp', '/img/zuzi-workshop-talk.webp'];
+---
+
+<section class="zz-section zz-why" data-section data-why>
+  <div class="zz-wrap">
+    <div class="zz-why__head">
+      <Kicker text={t.kicker} />
+      <Heading text={t.title} />
+    </div>
+    <div class="zz-why__grid">
+      <div class="zz-why__sticky">
+        <div class="zz-why__frame">
+          {t.items.map((item, i) => (
+            <Photo
+              label={item.photo}
+              src={shots[i]}
+              alt={item.photo}
+              tone="night"
+              motif={motifs[i]}
+              class:list={['zz-why__photo', { 'is-on': i === 0 }]}
+            />
+          ))}
+        </div>
+        <ol class="zz-why__dots" aria-hidden="true">
+          {t.items.map((_, i) => (
+            <li class:list={{ 'is-on': i === 0 }} />
+          ))}
+        </ol>
+      </div>
+      <ol class="zz-why__list">
+        {t.items.map((item, i) => (
+          <li class:list={['zz-why__item', { 'is-on': i === 0 }]} data-why-item={i}>
+            <span class="zz-why__n">{item.n}</span>
+            <h3 class="zz-why__title">{item.title}</h3>
+            <p class="zz-why__text">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-why]');
+  if (root) {
+    const items = [...root.querySelectorAll<HTMLElement>('[data-why-item]')];
+    const photos = [...root.querySelectorAll<HTMLElement>('.zz-why__photo')];
+    const dots = [...root.querySelectorAll<HTMLElement>('.zz-why__dots li')];
+    const set = (n: number) => {
+      [items, photos, dots].forEach((list) => list.forEach((el, i) => el.classList.toggle('is-on', i === n)));
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) set(Number((e.target as HTMLElement).dataset.whyItem));
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    items.forEach((el) => io.observe(el));
+  }
+</script>
+
+<style is:global>
+  .zz-why {
+    z-index: 1;
+    margin-inline: clamp(8px, 1.4vw, 20px);
+    border-radius: var(--r-l);
+    background:
+      radial-gradient(60% 50% at 85% 0%, rgb(176 131 122 / 0.18), transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, rgb(180 180 176 / 0.1), transparent 70%), var(--night);
+    color: var(--on-night);
+  }
+  .zz-why .zz-kicker {
+    color: var(--on-night-60);
+  }
+  .zz-why .zz-em {
+    color: #e2bdb4;
+  }
+  .zz-why__head {
+    max-width: 820px;
+  }
+  .zz-why__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 7vw, 120px);
+    margin-top: clamp(48px, 6vw, 88px);
+  }
+  .zz-why__sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 6vh);
+    align-self: start;
+    display: flex;
+    gap: 22px;
+    align-items: center;
+  }
+  .zz-why__frame {
+    position: relative;
+    flex: 1;
+    aspect-ratio: 0.8;
+    max-height: 70vh;
+    border-radius: var(--arch);
+    box-shadow: 0 0 0 1px rgb(176 131 122 / 0.6);
+    overflow: clip;
+  }
+  .zz-why__photo {
+    position: absolute;
+    inset: 8px;
+    opacity: 0;
+    scale: 1.06;
+    transition:
+      opacity 900ms var(--ease-out),
+      scale 1400ms var(--ease-out);
+  }
+  .zz-why__photo.is-on {
+    opacity: 1;
+    scale: 1;
+  }
+  .zz-why__dots {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .zz-why__dots li {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.2);
+    transition:
+      height 600ms var(--ease-out),
+      background-color 600ms var(--ease-out);
+  }
+  .zz-why__dots li.is-on {
+    height: 28px;
+    background: var(--rose);
+  }
+  .zz-why__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .zz-why__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 22px;
+    min-height: 54vh;
+    align-content: center;
+    padding-block: 32px;
+    opacity: 0.28;
+    transition: opacity 700ms var(--ease-out);
+  }
+  .zz-why__item.is-on {
+    opacity: 1;
+  }
+  .zz-why__n {
+    grid-row: span 2;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 18px;
+    color: #e2bdb4;
+    padding-top: 0.5em;
+  }
+  .zz-why__title {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 350;
+    font-size: clamp(32px, 3.8vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+  .zz-why__text {
+    max-width: 44ch;
+    margin: 20px 0 0;
+    font-size: clamp(16px, 1.3vw, 18px);
+    color: var(--on-night-60);
+  }
+  @media (max-width: 860px) {
+    .zz-why__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .zz-why__sticky {
+      position: relative;
+      top: 0;
+      width: min(70%, 320px);
+    }
+    .zz-why__dots {
+      display: none;
+    }
+    .zz-why__item {
+      min-height: 0;
+      opacity: 1;
+      padding-block: 24px;
+      border-top: 1px solid rgb(255 255 255 / 0.08);
+    }
+  }
+</style>

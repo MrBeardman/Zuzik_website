@@ -1,0 +1,826 @@
+---
+/**
+ * "Kde začínáme?" – the questionnaire (data/inquiry.ts, scripts/inquiry.ts, api/inquiry.ts).
+ * Step 0 (the situation) is rendered here so it works and reads well before JS; the questions, the contact
+ * step and the result card are rendered by the script from the JSON below, already in this language.
+ */
+import { pick, loc, fill, type Lang } from '../../i18n';
+import home from '../../i18n/home.json';
+import copy from '../../i18n/inquiry.json';
+import chrome from '../../i18n/chrome.json';
+import { SITUATIONS, TAIL, PACE_TIER, CLEARANCE_IDS, type Question } from '../../data/inquiry';
+import Heading from '../ui/Heading.astro';
+import Kicker from '../ui/Kicker.astro';
+import CareIcon from '../ui/CareIcon.astro';
+import Arrow from '../ui/Arrow.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const h = pick(home, lang);
+const t = pick(copy, lang);
+const c = pick(chrome, lang);
+// Czech typography: a one-letter preposition or conjunction never ends a line
+const nb = (s: string) => (lang === 'cs' ? s.replace(/(^|\s)([ksvzouaiKSVZOUAI])\s+/g, '$1$2 ') : s);
+const q = (x: Question) => ({
+  id: x.id,
+  kind: x.kind,
+  optional: !!x.optional,
+  skipFor: x.skipFor ?? [],
+  title: nb(loc(x.title, lang)),
+  hint: x.hint ? nb(loc(x.hint, lang)) : '',
+  placeholder: x.placeholder ? loc(x.placeholder, lang) : '',
+  options: (x.options ?? []).map((o) => ({ id: o.id, label: loc(o.label, lang) })),
+});
+const fmt = (v: number) => new Intl.NumberFormat('cs-CZ').format(v);
+const data = {
+  lang,
+  t,
+  mail: c.email,
+  situations: SITUATIONS.map((s) => ({ id: s.id, title: loc(s.title, lang), questions: s.questions.map(q) })),
+  tail: TAIL.map(q),
+  paceTier: PACE_TIER,
+  clearance: CLEARANCE_IDS,
+  tiers: h.packages.tiers.map((x) => ({
+    id: x.id,
+    title: x.title,
+    meta: x.meta,
+    month: `${fmt(x.month)} ${h.packages.perMonth}`,
+  })),
+};
+const reassure = h.start.points;
+---
+
+<section class="zz-section zz-start" id="zacit" data-section>
+  <div class="zz-wrap zz-start__grid">
+    <div class="zz-start__intro">
+      <Kicker text={h.start.kicker} />
+      <Heading text={h.start.title} />
+      <p class="zz-lead" data-reveal style="--d:2">
+        {h.start.lead}
+      </p>
+      <ul class="zz-start__list" data-reveal style="--d:3">
+        {reassure.map((r) => (
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 10.5 8 14l8-8.5" />
+            </svg>
+            {r}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="zz-q zz-cascade-root" data-inq data-reveal style="--d:2">
+      <script type="application/json" data-inq-data set:html={JSON.stringify(data)} />
+      <div class="zz-q__top zz-cascade" style="--ci:0">
+        <span class="zz-q__count" data-inq-count aria-live="polite"></span>
+        <button type="button" class="zz-q__change" data-inq-change hidden></button>
+        <span class="zz-q__bar" aria-hidden="true">
+          <span data-inq-bar></span>
+        </span>
+      </div>
+
+      <div class="zz-q__stage" data-inq-stage>
+        <fieldset class="zz-q__step" data-inq-pick>
+          <legend class="zz-q__title zz-cascade" style="--ci:1" tabindex="-1">
+            {t.pick}
+          </legend>
+          <p class="zz-q__hint zz-cascade" style="--ci:2">
+            {t.pickHint}
+          </p>
+          <div class="zz-q__sits">
+            {SITUATIONS.map((s, i) => (
+              <button type="button" class="zz-q__sit zz-cascade" style={`--ci:${i + 3}`} data-inq-sit={s.id}>
+                <CareIcon id={s.id} class="zz-q__sit-icon" />
+                <span class="zz-q__sit-text">
+                  <span class="zz-q__sit-title">{loc(s.title, lang)}</span>
+                  <span class="zz-q__sit-sub">{loc(s.text, lang)}</span>
+                </span>
+                <span class="zz-q__sit-go" aria-hidden="true">
+                  <Arrow />
+                </span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="zz-q__nav" data-inq-nav hidden>
+        <button type="button" class="zz-btn zz-btn--ghost zz-btn--sm" data-inq-back>
+          {t.back}
+        </button>
+        <span class="zz-q__nav-end">
+          <button type="button" class="zz-q__skip" data-inq-skip hidden>
+            {t.skip}
+          </button>
+          <button type="button" class="zz-btn zz-btn--sm" data-inq-next>
+            {t.next} <Arrow />
+          </button>
+        </span>
+      </div>
+      <p class="zz-q__status" data-inq-status role="status"></p>
+      <noscript>
+        <p class="zz-q__noscript">
+          {t.noscript} <a href={`mailto:${c.email}`}>{c.email}</a>
+        </p>
+      </noscript>
+      <span class="zz-q__petals" aria-hidden="true" data-inq-petals></span>
+    </div>
+  </div>
+  <span hidden data-inq-error-text>
+    {fill(t.error, { mail: c.email })}
+  </span>
+</section>
+
+<script>
+  import { initInquiry } from '../../scripts/inquiry';
+  initInquiry();
+</script>
+
+<style is:global>
+  .zz-start__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+  .zz-start__intro {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+  }
+  .zz-start__list {
+    display: grid;
+    gap: 12px;
+    margin: 34px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .zz-start__list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .zz-start__list svg {
+    width: 26px;
+    height: 26px;
+    padding: 4px;
+    border-radius: 50%;
+    background: var(--rose-tint);
+    fill: none;
+    stroke: var(--rose-ink);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* the card */
+  .zz-q {
+    position: relative;
+    padding: clamp(22px, 3.4vw, 44px);
+    border-radius: var(--r-l);
+    background: rgb(255 255 255 / 0.82);
+    box-shadow:
+      inset 0 0 0 1px var(--hair-soft),
+      0 50px 100px -60px rgb(60 40 30 / 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    isolation: isolate;
+  }
+  .zz-q__top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    min-height: 22px;
+    margin-bottom: 26px;
+  }
+  .zz-q__count {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-55);
+  }
+  .zz-q__change {
+    padding: 4px 12px 4px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--rose-tint);
+    color: var(--rose-ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .zz-q__change::before {
+    content: '↺ ';
+  }
+  .zz-q__bar {
+    flex: 1 0 100%;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--cream-deep);
+    overflow: clip;
+  }
+  .zz-q__bar span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--stone), var(--rose));
+    transform-origin: left;
+    transform: scaleX(0.04);
+    transition: transform 700ms var(--ease-out);
+  }
+  .zz-q__stage {
+    position: relative;
+  }
+  .zz-q__step {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .zz-q__step.is-leaving {
+    position: absolute;
+    inset: 0 0 auto;
+    pointer-events: none;
+  }
+  .zz-q__title {
+    display: block;
+    padding: 0;
+    text-wrap: balance;
+    font-family: var(--display);
+    font-weight: 360;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    outline: none;
+  }
+  .zz-q__hint {
+    margin: 10px 0 0;
+    font-size: 15px;
+    color: var(--ink-55);
+  }
+  .zz-q__body {
+    margin-top: 26px;
+  }
+
+  /* step 0: situations */
+  .zz-q__sits {
+    display: grid;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .zz-q__sit {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    padding: 14px 18px 14px 14px;
+    border: 0;
+    border-radius: var(--r-m);
+    background: var(--cream);
+    box-shadow: inset 0 0 0 1px var(--hair-soft);
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--t-mid) var(--ease-out),
+      box-shadow var(--t-mid) var(--ease-out),
+      transform var(--t-fast) var(--ease-out);
+  }
+  .zz-q__sit:active {
+    transform: scale(0.985);
+  }
+  .zz-q__sit-icon {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    padding: 8px;
+    border-radius: 50%;
+    background: var(--paper);
+  }
+  .zz-q__sit-text {
+    display: grid;
+    flex: 1;
+  }
+  .zz-q__sit-title {
+    font-family: var(--display);
+    font-size: 21px;
+    line-height: 1.2;
+  }
+  .zz-q__sit-sub {
+    margin-top: 2px;
+    font-size: 13.5px;
+    color: var(--ink-55);
+  }
+  .zz-q__sit-go {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--rose-ink);
+    transition:
+      background-color var(--t-mid) var(--ease-out),
+      color var(--t-mid) var(--ease-out),
+      transform var(--t-mid) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .zz-q__sit:hover {
+      background: var(--paper);
+      box-shadow:
+        inset 0 0 0 1px var(--rose),
+        0 18px 40px -28px rgb(176 131 122 / 0.6);
+    }
+    .zz-q__sit:hover .zz-q__sit-go {
+      background: var(--rose);
+      color: var(--paper);
+      transform: translateX(3px);
+    }
+  }
+
+  /* options */
+  .zz-q__opts {
+    display: grid;
+    gap: 8px;
+  }
+  .zz-q__opts--many {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .zz-q__opt {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: var(--r-m);
+    background: var(--cream);
+    box-shadow: inset 0 0 0 1px var(--hair-soft);
+    cursor: pointer;
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--t-mid) var(--ease-out),
+      box-shadow var(--t-mid) var(--ease-out),
+      transform var(--t-fast) var(--ease-out);
+  }
+  .zz-q__opts--many .zz-q__opt {
+    border-radius: 999px;
+    padding: 11px 18px 11px 14px;
+  }
+  .zz-q__opt:active {
+    transform: scale(0.985);
+  }
+  .zz-q__opt input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .zz-q__mark {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--stone);
+    transition: box-shadow var(--t-mid) var(--ease-out);
+  }
+  .zz-q__opts--many .zz-q__mark {
+    border-radius: 7px;
+  }
+  .zz-q__mark svg {
+    width: 14px;
+    height: 14px;
+    fill: var(--rose);
+    scale: 0;
+    rotate: -40deg;
+    transition:
+      scale 420ms var(--ease-out),
+      rotate 520ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .zz-q__opt:hover {
+      background: var(--paper);
+      box-shadow: inset 0 0 0 1px var(--stone);
+    }
+  }
+  .zz-q__opt:has(input:checked) {
+    background: var(--paper);
+    box-shadow:
+      inset 0 0 0 1.5px var(--rose),
+      0 14px 30px -24px rgb(176 131 122 / 0.8);
+  }
+  .zz-q__opt:has(input:checked) .zz-q__mark {
+    box-shadow: inset 0 0 0 1.5px var(--rose);
+  }
+  .zz-q__opt:has(input:checked) .zz-q__mark svg {
+    scale: 1;
+    rotate: 0deg;
+  }
+  .zz-q__opt:has(input:focus-visible) {
+    outline: 2px solid var(--rose);
+    outline-offset: 2px;
+  }
+
+  /* 0–10 scale */
+  .zz-q__scale {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .zz-q__dot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--rose) calc(var(--v) * 6%), var(--cream));
+    box-shadow: inset 0 0 0 1px var(--hair-soft);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      transform 420ms var(--ease-out),
+      background-color var(--t-mid),
+      color var(--t-mid);
+  }
+  .zz-q__dot input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .zz-q__dot:hover {
+      transform: scale(1.1);
+    }
+  }
+  .zz-q__dot:has(input:checked) {
+    background: var(--rose);
+    color: var(--paper);
+    transform: scale(1.18);
+  }
+  .zz-q__dot:has(input:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .zz-q__scale-ends {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-55);
+  }
+
+  /* fields */
+  .zz-field {
+    display: grid;
+    gap: 7px;
+  }
+  .zz-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-70);
+  }
+  .zz-input {
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 18px;
+    border: 0;
+    border-radius: var(--r-m);
+    background: var(--cream);
+    box-shadow: inset 0 0 0 1px var(--hair-soft);
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    transition:
+      box-shadow var(--t-mid) var(--ease-out),
+      background-color var(--t-mid);
+  }
+  textarea.zz-input {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.55;
+  }
+  .zz-input:focus {
+    outline: none;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1.5px var(--rose);
+  }
+  .zz-input[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 1.5px #b4483c;
+  }
+  .zz-q__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .zz-q__grid .zz-field--wide {
+    grid-column: 1 / -1;
+  }
+  .zz-field__hint {
+    font-size: 12.5px;
+    color: var(--ink-55);
+  }
+  .zz-q__consent {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-70);
+    cursor: pointer;
+  }
+  .zz-q__consent input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    accent-color: var(--rose);
+  }
+  .zz-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* nav */
+  .zz-q__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid var(--hair-soft);
+  }
+  .zz-q__nav-end {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .zz-q__skip {
+    border: 0;
+    background: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-55);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .zz-q__status {
+    margin: 12px 0 0;
+    min-height: 1em;
+    font-size: 14px;
+    color: #a0453a;
+  }
+  .zz-q__status:empty {
+    margin: 0;
+    min-height: 0;
+  }
+
+  /* result */
+  .zz-q__done-title {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 340;
+    font-size: clamp(34px, 3.6vw, 50px);
+    line-height: 1.05;
+  }
+  .zz-q__card {
+    margin-top: 26px;
+    padding: 24px;
+    border-radius: 160px 160px var(--r-m) var(--r-m);
+    background: radial-gradient(80% 60% at 50% 0%, rgb(176 131 122 / 0.16), transparent 70%), var(--cream);
+    box-shadow: inset 0 0 0 1px var(--hair-soft);
+    text-align: center;
+  }
+  .zz-q__card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rose-ink);
+    padding-top: 22px;
+  }
+  .zz-q__card-sit {
+    margin: 8px 0 0;
+    font-family: var(--display);
+    font-size: clamp(26px, 2.6vw, 34px);
+    font-weight: 360;
+  }
+  .zz-q__rows {
+    display: grid;
+    gap: 0;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+  .zz-q__rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 16px;
+    padding: 11px 4px;
+    border-top: 1px solid var(--hair-soft);
+    font-size: 14px;
+    animation: zz-row-in 600ms var(--ease-out) both;
+    animation-delay: calc(400ms + var(--k) * 80ms);
+  }
+  .zz-q__rows dt,
+  .zz-q__rows span:first-child {
+    color: var(--ink-55);
+  }
+  .zz-q__rows span:last-child {
+    font-weight: 600;
+  }
+  .zz-q__suggest {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+    padding: 18px 20px;
+    border-radius: var(--r-m);
+    background: var(--night);
+    color: var(--on-night);
+    text-align: left;
+    animation: zz-row-in 700ms var(--ease-out) both 900ms;
+  }
+  .zz-q__suggest small {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #e2bdb4;
+  }
+  .zz-q__suggest strong {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 380;
+  }
+  .zz-q__suggest span {
+    font-size: 13.5px;
+    color: var(--on-night-60);
+  }
+  .zz-q__suggest-price {
+    flex: none;
+    font-family: var(--display);
+    font-size: 20px;
+    color: var(--on-night) !important;
+  }
+  .zz-q__note {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: var(--r-m);
+    background: var(--rose-tint);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+    animation: zz-row-in 700ms var(--ease-out) both 1000ms;
+  }
+  .zz-q__note svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--rose-ink);
+    stroke-width: 1.6;
+  }
+  .zz-q__next {
+    margin-top: 26px;
+  }
+  .zz-q__next h4 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-55);
+  }
+  .zz-q__next ol {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: n;
+  }
+  .zz-q__next li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 15px;
+    counter-increment: n;
+  }
+  .zz-q__next li::before {
+    content: counter(n);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .zz-q__restart {
+    margin-top: 24px;
+  }
+
+  /* a few petals rise once when the questionnaire is sent */
+  .zz-q__petals {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .zz-q__petals i {
+    position: absolute;
+    bottom: -40px;
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    background: var(--rose);
+    opacity: 0;
+    border-radius: 80% 0 80% 0;
+    animation: zz-rise var(--dur) var(--ease-soft) var(--delay) forwards;
+  }
+  @keyframes zz-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(0) rotate(0deg);
+    }
+    15% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx), -620px) rotate(var(--r));
+    }
+  }
+  .zz-q__noscript {
+    margin: 20px 0 0;
+  }
+
+  @media (max-width: 960px) {
+    .zz-start__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .zz-start__intro {
+      position: relative;
+      top: 0;
+    }
+  }
+  @media (max-width: 560px) {
+    .zz-q__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .zz-q__scale {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .zz-q__sit {
+      gap: 12px;
+      padding: 12px;
+    }
+    .zz-q__sit-icon {
+      width: 44px;
+      height: 44px;
+    }
+    .zz-q__sit-go {
+      display: none;
+    }
+    .zz-q__rows li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+    .zz-q__suggest {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

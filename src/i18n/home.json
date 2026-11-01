@@ -1,0 +1,506 @@
+{
+  "cs": {
+    "meta": {
+      "title": "Zuzana Vlastníková – fyzioterapeutka a osobní trenérka, Praha",
+      "description": "Fyzioterapeutka z FN Bulovka a osobní trenérka. Bezpečný pohyb a síla v těhotenství a po porodu, po onkologické léčbě, při bolesti zad a po operaci. Konzultace zdarma."
+    },
+    "hero": {
+      "eyebrow": "Fyzioterapeutka & osobní trenérka · Praha",
+      "title": ["Silná.", "Bez bolesti.", "*Bezpečně.*"],
+      "lead": "Jsem fyzioterapeutka z FN Bulovka a osobní trenérka. Pomáhám ženám vrátit se k pohybu po porodu, po onkologické léčbě, s bolestí nebo po operaci – a pak s nimi budovat sílu, na kterou se můžou spolehnout.",
+      "cta": "Začít krátkým dotazníkem",
+      "cta2": "S čím pomáhám",
+      "note": "Konzultace zdarma · 60 minut · bez závazku",
+      "breath": ["nádech", "výdech"],
+      "chips": ["FN Bulovka", "DNS dle Koláře", "Onkologická rehabilitace"],
+      "photo": "Foto: Zuzi v posilovně, portrét na výšku"
+    },
+    "creds": {
+      "label": "Vzdělání a specializace",
+      "items": [
+        "1. lékařská fakulta UK",
+        "ČVUT FBMI",
+        "FN Bulovka · gynekologicko-porodnická klinika",
+        "DNS dle Koláře – úroveň A",
+        "Onkologická rehabilitace – rakovina prsu",
+        "Manuální lymfodrenáž",
+        "Terapie v těhotenství a po porodu",
+        "Diagnostika a terapie ramenního kloubu"
+      ]
+    },
+    "care": {
+      "kicker": "S čím ti pomůžu",
+      "title": "Pro chvíle, kdy běžný trenér *nestačí*.",
+      "lead": "Naplánovat trénink umí spousta trenérů. Já se nejdřív podívám, co tvé tělo právě prožívá – a teprve podle toho volím každý cvik.",
+      "more": "Tohle je můj případ",
+      "items": [
+        {
+          "id": "mama",
+          "title": "Těhotenství a po porodu",
+          "text": "Bezpečný pohyb v těhotenství a postupný návrat po porodu: pánevní dno, diastáza, jizva po císařském řezu, záda. Je to moje každodenní práce na gynekologicko-porodnické klinice.",
+          "tags": ["Pánevní dno", "Diastáza", "Jizva"]
+        },
+        {
+          "id": "onco",
+          "title": "Po onkologické léčbě",
+          "text": "Návrat k pohybu po rakovině prsu s ohledem na otok, jizvy, rameno a únavu. Opírám se o specializovaný kurz onkologické rehabilitace a manuální lymfodrenáže.",
+          "tags": ["Rakovina prsu", "Lymfedém", "Rameno"]
+        },
+        {
+          "id": "pain",
+          "title": "Bolest zad a kloubů",
+          "text": "Krk, ramena, záda, kyčle. Hledáme příčinu, ne jen úlevu: držení těla, dýchání a stabilizaci podle DNS.",
+          "tags": ["Záda", "Ramena", "Držení těla"]
+        },
+        {
+          "id": "rehab",
+          "title": "Po operaci nebo úrazu",
+          "text": "Vedený přechod od rehabilitace zpátky k plné zátěži – tak, aby ses nebála hýbat a věděla, co už tělo zvládne.",
+          "tags": ["Návrat k zátěži", "Mobilita"]
+        },
+        {
+          "id": "strong",
+          "title": "Lepší forma",
+          "text": "Chceš zesílit, zhubnout, zpevnit postavu nebo prostě mít víc energie? Postavíme trénink na tvé úrovni – bez stresu a bez šablon.",
+          "tags": ["Síla", "Postava", "Kondice"]
+        }
+      ],
+      "unsure": {
+        "title": "Nevíš, kam patříš?",
+        "text": "Nevadí. Začni dotazníkem a zbytek probereme na konzultaci zdarma.",
+        "cta": "Začít dotazníkem"
+      }
+    },
+    "why": {
+      "kicker": "Proč to funguje",
+      "title": "Klinické oko. *Trenérské* ruce.",
+      "items": [
+        {
+          "n": "01",
+          "title": "Rozumím tělu klinicky",
+          "text": "Ve dne pracuju jako fyzioterapeutka na gynekologicko-porodnické klinice FN Bulovka. Vím, co se v těle děje po porodu, operaci nebo léčbě – a co mu zatím nesvědčí.",
+          "photo": "Zuzi vede klientku při cviku na workshopu"
+        },
+        {
+          "n": "02",
+          "title": "Vím, jak ho trénovat",
+          "text": "Jako certifikovaná instruktorka fitness trénuju ženy v posilovně od roku 2021. Z terapie proto plynule navážeme na skutečnou sílu.",
+          "photo": "Klientka při cviku na rovnováhu"
+        },
+        {
+          "n": "03",
+          "title": "Jdu s tebou, ne podle šablony",
+          "text": "Plán ladíme podle toho, jak tvé tělo reaguje. Žádný tlak a žádné srovnávání – jen jasné vedení krok za krokem.",
+          "photo": "Zuzi s klientkami u stolu na workshopu"
+        }
+      ]
+    },
+    "about": {
+      "kicker": "O mně",
+      "title": "Ahoj, jsem *Zuzi*.",
+      "paras": [
+        "Jsem fyzioterapeutka a certifikovaná instruktorka fitness. Spojuju dva světy, které se běžně potkávají jen zřídka: nemocniční fyzioterapii a trénink v posilovně.",
+        "Proto u mě nezačínáš ani „jako na rehabilitaci“, ani „jako v posilovně“. Začínáš tam, kde právě jsi – a já vím, kudy dál. Bezpečně, s respektem k tvému tělu a klidně i s úsměvem."
+      ],
+      "sign": "Zuzi",
+      "photo": "Foto: Zuzi, uvolněný portrét",
+      "groups": [
+        {
+          "title": "Vzdělání",
+          "items": [
+            ["Ing. – Systémová integrace procesů ve zdravotnictví, ČVUT FBMI", "2025"],
+            ["Bc. – Fyzioterapie, 1. lékařská fakulta Univerzity Karlovy", "2023"]
+          ]
+        },
+        {
+          "title": "Praxe",
+          "items": [
+            ["Fyzioterapeutka – FN Bulovka, gynekologicko-porodnická klinika", "2023 – dosud"],
+            ["Osobní trenérka – Max Fitness Flora, Praha 3", "dosud"],
+            ["Osobní trenérka – Fit ženy Uhříněves", "2021 – dosud"]
+          ]
+        },
+        {
+          "title": "Certifikace a kurzy",
+          "items": [
+            ["Terapie v těhotenství a po porodu", "2026"],
+            ["Manuální lymfodrenáž", "2025"],
+            ["Onkologická rehabilitace – rakovina prsu", "2024"],
+            ["DNS dle Koláře – úroveň A", "2024"],
+            ["Diagnostika a terapie ramenního kloubu", "2024"],
+            ["Instruktor fitness – rekvalifikace, Fitness Institut", "2022"],
+            ["Masérský kurz – EDUSPA, akreditace MŠMT", "2022"]
+          ]
+        },
+        {
+          "title": "Jazyky",
+          "items": [
+            ["Čeština", "rodilá mluvčí"],
+            ["Angličtina", "C1 (CAE)"],
+            ["Španělština", "B2"]
+          ]
+        }
+      ]
+    },
+    "process": {
+      "kicker": "Jak to funguje",
+      "title": "Začít je *jednoduché*.",
+      "steps": [
+        {
+          "title": "Krátký dotazník",
+          "text": "Pár otázek o tom, co tvé tělo prožívá. Zabere jen chvilku a na konzultaci pak nezačínáme od nuly."
+        },
+        {
+          "title": "Konzultace zdarma",
+          "text": "60 minut bez závazku. Probereme tvé cíle, tělo i zdravotní historii a podívám se, jak se hýbeš."
+        },
+        {
+          "title": "Tvůj plán",
+          "text": "Sestavím plán na míru tobě – trénink a volitelně i jídelníček."
+        },
+        {
+          "title": "Jdeme na to",
+          "text": "Ty se ukážeš, já tě vedu krok za krokem a plán ladíme podle toho, jak postupuješ."
+        }
+      ]
+    },
+    "packages": {
+      "kicker": "Balíčky",
+      "title": "Vyber si své *tempo*.",
+      "lead": "Všechny balíčky se platí měsíčně, předem. Trénink probíhá osobně v Max Fitness Flora, Praha 3.",
+      "free": {
+        "title": "Konzultace zdarma",
+        "text": "60 minut, bez závazku. Zjistíme, odkud startujeme a kam chceš dojít.",
+        "cta": "Začít dotazníkem"
+      },
+      "currency": "Kč",
+      "perLesson": "Kč / lekce",
+      "perMonth": "Kč / měsíc",
+      "addonLabel": "+ plán tréninku a výživy",
+      "best": "Nejlepší cena",
+      "addon": {
+        "title": "+ Plán tréninku a výživy",
+        "text": "Individuální plán přidáme ke každému balíčku. Cena závisí na balíčku.",
+        "tag": "Volitelné"
+      },
+      "tiers": [
+        {
+          "id": "habit",
+          "title": "Vybuduj návyk",
+          "meta": "1× týdně · osobně",
+          "lesson": 1100,
+          "month": 4400,
+          "addon": 1500
+        },
+        {
+          "id": "rhythm",
+          "title": "Najdi svůj rytmus",
+          "meta": "2× týdně · osobně + kontroly",
+          "lesson": 1000,
+          "month": 8000,
+          "addon": 1000
+        },
+        {
+          "id": "all-in",
+          "title": "Naplno",
+          "meta": "3× týdně · osobně + kontroly",
+          "lesson": 900,
+          "month": 10800,
+          "addon": 500,
+          "best": true
+        }
+      ]
+    },
+    "reviews": {
+      "kicker": "Reference",
+      "title": "Co říkají *klientky*.",
+      "note": "Ukázkové reference – skutečné citace doplníme",
+      "items": [
+        {
+          "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Konečně trénink, který bere ohled na moje tělo.",
+          "name": "Tereza",
+          "tag": "po porodu"
+        },
+        {
+          "quote": "Ut enim ad minim veniam, quis nostrud. Jsem silnější než kdy dřív a nic mě nebolí.",
+          "name": "Lucie",
+          "tag": "síla"
+        },
+        {
+          "quote": "Duis aute irure dolor in reprehenderit. Zuzka opravdu ví, co dělá.",
+          "name": "Markéta",
+          "tag": "bolest zad"
+        }
+      ]
+    },
+    "start": {
+      "kicker": "Dotazník",
+      "title": "Kde *začínáme*?",
+      "lead": "Pár krátkých otázek, abych věděla, co tvé tělo právě prožívá. Odpovědi uvidím jen já a pomůžou mi připravit tvou konzultaci zdarma.",
+      "points": ["Zabere jen pár minut", "Odpovědi vidím jen já", "Konzultace je zdarma a bez závazku"]
+    },
+    "contact": {
+      "kicker": "Kontakt",
+      "title": "Pojďme *začít*.",
+      "lead": "Nejrychlejší cesta je krátký dotazník. Raději píšeš nebo voláš? I to je úplně v pořádku.",
+      "phone": "Telefon",
+      "email": "E-mail",
+      "instagram": "Instagram",
+      "where": "Kde trénuju",
+      "places": ["Max Fitness Flora, Praha 3", "Fit ženy, Praha-Uhříněves"],
+      "reply": "Ozvu se do 24 hodin."
+    }
+  },
+  "en": {
+    "meta": {
+      "title": "Zuzana Vlastníková – physiotherapist and personal trainer, Prague",
+      "description": "Physiotherapist at FN Bulovka hospital and personal trainer. Safe movement and strength in pregnancy and after birth, after cancer treatment, with back pain and after surgery. Free consultation."
+    },
+    "hero": {
+      "eyebrow": "Physiotherapist & personal trainer · Prague",
+      "title": ["Strong.", "Pain-free.", "*Safely.*"],
+      "lead": "I am a physiotherapist at FN Bulovka hospital and a personal trainer. I help women return to movement after birth, after cancer treatment, with pain or after surgery – and then build strength they can rely on.",
+      "cta": "Start with a short questionnaire",
+      "cta2": "How I help",
+      "note": "Free consultation · 60 minutes · no commitment",
+      "breath": ["breathe in", "breathe out"],
+      "chips": ["FN Bulovka", "DNS by Kolář", "Oncology rehab"],
+      "photo": "Photo: Zuzi in the gym, portrait format"
+    },
+    "creds": {
+      "label": "Education and specialisations",
+      "items": [
+        "1st Faculty of Medicine, Charles University",
+        "Czech Technical University, FBMI",
+        "FN Bulovka · obstetrics & gynaecology",
+        "DNS by Kolář – level A",
+        "Oncology rehabilitation – breast cancer",
+        "Manual lymphatic drainage",
+        "Pregnancy and post-natal therapy",
+        "Shoulder diagnostics and therapy"
+      ]
+    },
+    "care": {
+      "kicker": "How I can help",
+      "title": "For when a regular trainer is *not enough*.",
+      "lead": "Lots of trainers can plan a workout. I first look at what your body is going through right now – and only then choose every exercise.",
+      "more": "That's me",
+      "items": [
+        {
+          "id": "mama",
+          "title": "Pregnancy and after birth",
+          "text": "Safe movement in pregnancy and a gradual return after birth: pelvic floor, diastasis, C-section scar, back. It is my everyday work at the obstetrics and gynaecology clinic.",
+          "tags": ["Pelvic floor", "Diastasis", "Scar"]
+        },
+        {
+          "id": "onco",
+          "title": "After cancer treatment",
+          "text": "A return to movement after breast cancer, with care for swelling, scars, the shoulder and fatigue. Grounded in specialised training in oncology rehabilitation and manual lymphatic drainage.",
+          "tags": ["Breast cancer", "Lymphoedema", "Shoulder"]
+        },
+        {
+          "id": "pain",
+          "title": "Back and joint pain",
+          "text": "Neck, shoulders, back, hips. We look for the cause, not just relief: posture, breathing and DNS-based stabilisation.",
+          "tags": ["Back", "Shoulders", "Posture"]
+        },
+        {
+          "id": "rehab",
+          "title": "After surgery or an injury",
+          "text": "A guided step from rehab back to full training – so you are not afraid to move and know what your body can already do.",
+          "tags": ["Back to training", "Mobility"]
+        },
+        {
+          "id": "strong",
+          "title": "Getting fit",
+          "text": "Want to get stronger, lose weight, tone up or simply have more energy? We build training at your level – no stress, no templates.",
+          "tags": ["Strength", "Shape", "Stamina"]
+        }
+      ],
+      "unsure": {
+        "title": "Not sure where you fit?",
+        "text": "No problem. Start the questionnaire and we will talk the rest through at the free consultation.",
+        "cta": "Start the questionnaire"
+      }
+    },
+    "why": {
+      "kicker": "Why it works",
+      "title": "A clinician's eye. A *coach's* hands.",
+      "items": [
+        {
+          "n": "01",
+          "title": "I understand the body clinically",
+          "text": "By day I work as a physiotherapist at the obstetrics and gynaecology clinic of FN Bulovka. I know what happens in the body after birth, surgery or treatment – and what it is not ready for yet.",
+          "photo": "Zuzi guiding a client through an exercise at a workshop"
+        },
+        {
+          "n": "02",
+          "title": "I know how to train it",
+          "text": "As a certified fitness instructor I have coached women in the gym since 2021. So from therapy we move smoothly on to real strength.",
+          "photo": "A client doing a balance exercise"
+        },
+        {
+          "n": "03",
+          "title": "I go with you, not with a template",
+          "text": "We adjust the plan to how your body responds. No pressure, no comparing – just clear guidance, step by step.",
+          "photo": "Zuzi with clients at a workshop table"
+        }
+      ]
+    },
+    "about": {
+      "kicker": "About me",
+      "title": "Hi, I'm *Zuzi*.",
+      "paras": [
+        "I am a physiotherapist and a certified fitness instructor. I connect two worlds that rarely meet: hospital physiotherapy and training in the gym.",
+        "That is why with me you start neither \"like in rehab\" nor \"like in the gym\". You start where you are right now – and I know the way forward. Safely, with respect for your body, and with a smile."
+      ],
+      "sign": "Zuzi",
+      "photo": "Photo: Zuzi, relaxed portrait",
+      "groups": [
+        {
+          "title": "Education",
+          "items": [
+            ["Ing. (MSc) – Systems integration of processes in healthcare, Czech Technical University FBMI", "2025"],
+            ["BSc – Physiotherapy, 1st Faculty of Medicine, Charles University", "2023"]
+          ]
+        },
+        {
+          "title": "Experience",
+          "items": [
+            ["Physiotherapist – FN Bulovka, obstetrics & gynaecology clinic", "2023 – now"],
+            ["Personal trainer – Max Fitness Flora, Prague 3", "now"],
+            ["Personal trainer – Fit ženy Uhříněves", "2021 – now"]
+          ]
+        },
+        {
+          "title": "Certifications and courses",
+          "items": [
+            ["Pregnancy and post-natal therapy", "2026"],
+            ["Manual lymphatic drainage", "2025"],
+            ["Oncology rehabilitation – breast cancer", "2024"],
+            ["DNS by Kolář – level A", "2024"],
+            ["Shoulder joint diagnostics and therapy", "2024"],
+            ["Fitness instructor – Fitness Institut", "2022"],
+            ["Massage course – EDUSPA, accredited by the Ministry of Education", "2022"]
+          ]
+        },
+        {
+          "title": "Languages",
+          "items": [
+            ["Czech", "native"],
+            ["English", "C1 (CAE)"],
+            ["Spanish", "B2"]
+          ]
+        }
+      ]
+    },
+    "process": {
+      "kicker": "How it works",
+      "title": "Starting is *simple*.",
+      "steps": [
+        {
+          "title": "A short questionnaire",
+          "text": "A few questions about what your body is going through. It only takes a moment, and we don't start the consultation from zero."
+        },
+        {
+          "title": "Free consultation",
+          "text": "60 minutes, no commitment. We talk through your goals, your body and your health history, and I look at how you move."
+        },
+        {
+          "title": "Your plan",
+          "text": "I build a plan around you – training, and nutrition if you want it."
+        },
+        {
+          "title": "We get to work",
+          "text": "You show up, I guide every step, and we adjust the plan as you progress."
+        }
+      ]
+    },
+    "packages": {
+      "kicker": "Packages",
+      "title": "Choose your *pace*.",
+      "lead": "All packages are paid monthly, in advance. Training takes place in person at Max Fitness Flora, Prague 3.",
+      "free": {
+        "title": "Free consultation",
+        "text": "60 minutes, no commitment. We find your starting point and where you want to get to.",
+        "cta": "Start the questionnaire"
+      },
+      "currency": "CZK",
+      "perLesson": "CZK / lesson",
+      "perMonth": "CZK / month",
+      "addonLabel": "+ training & nutrition plan",
+      "best": "Best value",
+      "addon": {
+        "title": "+ Training & nutrition plan",
+        "text": "An individual plan can be added to any package. The price depends on the package.",
+        "tag": "Optional"
+      },
+      "tiers": [
+        {
+          "id": "habit",
+          "title": "Build the habit",
+          "meta": "1× / week · in person",
+          "lesson": 1100,
+          "month": 4400,
+          "addon": 1500
+        },
+        {
+          "id": "rhythm",
+          "title": "Find your rhythm",
+          "meta": "2× / week · in person + check-ins",
+          "lesson": 1000,
+          "month": 8000,
+          "addon": 1000
+        },
+        {
+          "id": "all-in",
+          "title": "All in",
+          "meta": "3× / week · in person + check-ins",
+          "lesson": 900,
+          "month": 10800,
+          "addon": 500,
+          "best": true
+        }
+      ]
+    },
+    "reviews": {
+      "kicker": "Reviews",
+      "title": "What clients *say*.",
+      "note": "Placeholder reviews – real quotes to follow",
+      "items": [
+        {
+          "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit – finally training that respects my body.",
+          "name": "Tereza",
+          "tag": "post-natal"
+        },
+        {
+          "quote": "Ut enim ad minim veniam, quis nostrud – I'm stronger than I've ever been and nothing hurts.",
+          "name": "Lucie",
+          "tag": "strength"
+        },
+        {
+          "quote": "Duis aute irure dolor in reprehenderit – Zuzka actually knows what she's doing.",
+          "name": "Markéta",
+          "tag": "back pain"
+        }
+      ]
+    },
+    "start": {
+      "kicker": "Questionnaire",
+      "title": "Where do we *start*?",
+      "lead": "A few short questions so I know what your body is going through. Only I will see your answers, and they help me prepare your free consultation.",
+      "points": ["Takes just a few minutes", "Only I see your answers", "The consultation is free, no commitment"]
+    },
+    "contact": {
+      "kicker": "Contact",
+      "title": "Let's *start*.",
+      "lead": "The quickest way is the short questionnaire. Prefer to write or call? That's completely fine too.",
+      "phone": "Phone",
+      "email": "Email",
+      "instagram": "Instagram",
+      "where": "Where I train",
+      "places": ["Max Fitness Flora, Prague 3", "Fit ženy, Prague-Uhříněves"],
+      "reply": "I'll reply within 24 hours."
+    }
+  }
+}

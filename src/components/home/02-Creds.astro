@@ -1,0 +1,92 @@
+---
+/** A slow ribbon of her education and specialisations (pauses on hover and off screen). */
+import { pick, type Lang } from '../../i18n';
+import home from '../../i18n/home.json';
+import Motif from '../ui/Motif.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = pick(home, lang).creds;
+---
+
+<section class="zz-creds" aria-label={t.label} data-loop>
+  <div class="zz-creds__track">
+    {[0, 1].map((copy) => (
+      <ul class="zz-creds__list" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {t.items.map((item) => (
+          <li>
+            <Motif kind="seed" class="zz-creds__seed" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>
+
+<style is:global>
+  .zz-creds {
+    position: relative;
+    z-index: 1;
+    overflow: clip;
+    padding-block: 22px;
+    background: rgb(236 235 232 / 0.72);
+    border-block: 1px solid var(--hair-soft);
+    -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .zz-creds__track {
+    display: flex;
+    width: max-content;
+    animation: zz-marquee 70s linear infinite;
+  }
+  @media (hover: hover) {
+    .zz-creds:hover .zz-creds__track {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes zz-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .zz-creds__list {
+    display: flex;
+    gap: 44px;
+    margin: 0;
+    padding: 0 22px;
+    list-style: none;
+  }
+  .zz-creds__list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+    font-family: var(--display);
+    font-size: clamp(18px, 1.6vw, 22px);
+    font-style: italic;
+    font-weight: 350;
+    color: var(--ink-70);
+  }
+  .zz-creds__seed {
+    width: 16px;
+    height: 16px;
+    fill: var(--rose);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zz-creds__track {
+      flex-wrap: wrap;
+      width: auto;
+    }
+    .zz-creds__list[aria-hidden] {
+      display: none;
+    }
+    .zz-creds__list {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 10px;
+    }
+  }
+</style>

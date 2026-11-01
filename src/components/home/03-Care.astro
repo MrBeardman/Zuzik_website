@@ -1,0 +1,356 @@
+---
+/**
+ * "S čím ti pomůžu": the five situations as arch-topped cards. Every card opens the questionnaire with that
+ * situation already picked (data-start → scripts/inquiry.ts), so the page and the questionnaire speak the
+ * same language. The sixth cell is the "not sure" invitation.
+ */
+import { pick, type Lang } from '../../i18n';
+import home from '../../i18n/home.json';
+import Heading from '../ui/Heading.astro';
+import Kicker from '../ui/Kicker.astro';
+import CareIcon from '../ui/CareIcon.astro';
+import Arrow from '../ui/Arrow.astro';
+import Motif from '../ui/Motif.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const h = pick(home, lang);
+const t = h.care;
+const unsure = t.unsure;
+---
+
+<section class="zz-section zz-care" id="pro-koho" data-section>
+  <div class="zz-wrap">
+    <div class="zz-care__head">
+      <div>
+        <Kicker text={t.kicker} />
+        <Heading text={t.title} />
+      </div>
+      <p class="zz-lead" data-reveal style="--d:2">
+        {t.lead}
+      </p>
+    </div>
+
+    <div class="zz-care__grid">
+      {t.items.map((item, i) => (
+        <a class="zz-care__card" href="#zacit" data-start={item.id} style={`--d:${i % 3}`} data-inview>
+          <span class="zz-care__num">0{i + 1}</span>
+          <CareIcon id={item.id} class="zz-care__icon" />
+          <h3 class="zz-care__title">{item.title}</h3>
+          <p class="zz-care__text">{item.text}</p>
+          <ul class="zz-care__tags">
+            {item.tags.map((tag, k) => (
+              <li class="zz-tag" style={`--k:${k}`}>
+                {tag}
+              </li>
+            ))}
+          </ul>
+          <span class="zz-care__more">
+            {t.more} <Arrow />
+          </span>
+        </a>
+      ))}
+      <a class="zz-care__card zz-care__card--unsure" href="#zacit" style="--d:2" data-inview>
+        <Motif kind="mark" class="zz-care__mark" />
+        <h3 class="zz-care__title">{unsure.title}</h3>
+        <p class="zz-care__text">{unsure.text}</p>
+        <span class="zz-care__more">
+          {unsure.cta} <Arrow />
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .zz-care__head {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: end;
+    gap: 24px 64px;
+  }
+  .zz-care__head .zz-lead {
+    margin: 0;
+  }
+  .zz-care__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: clamp(48px, 6vw, 80px);
+  }
+  .zz-care__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 34px 30px 30px;
+    border-radius: 180px 180px var(--r-l) var(--r-l);
+    background: rgb(255 255 255 / 0.66);
+    box-shadow:
+      inset 0 0 0 1px var(--hair-soft),
+      0 30px 60px -45px rgb(60 40 30 / 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    text-decoration: none;
+    overflow: clip;
+    isolation: isolate;
+    transition:
+      transform 700ms var(--ease-out),
+      box-shadow 700ms var(--ease-out),
+      background-color 700ms var(--ease-out);
+  }
+  /* a soft rose glow rising inside the arch on hover */
+  .zz-care__card::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    z-index: -1;
+    width: 140%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--rose-glow), transparent);
+    translate: -50% -70%;
+    opacity: 0;
+    transition:
+      opacity 800ms var(--ease-out),
+      translate 1000ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .zz-care__card:hover {
+      transform: translateY(-6px);
+      background: rgb(255 255 255 / 0.9);
+      box-shadow:
+        inset 0 0 0 1px var(--hair-soft),
+        0 40px 70px -40px rgb(60 40 30 / 0.4);
+    }
+    .zz-care__card:hover::before {
+      opacity: 1;
+      translate: -50% -55%;
+    }
+    .zz-care__card:hover .zz-care__more .zz-arrow {
+      transform: translateX(5px);
+    }
+  }
+  .zz-care__num {
+    align-self: center;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--rose-ink);
+  }
+  .zz-care__icon {
+    align-self: center;
+    margin: 18px 0 22px;
+    color: var(--ink);
+  }
+  .zz-care__title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(25px, 2.2vw, 30px);
+    font-weight: 380;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .zz-care__text {
+    margin: 14px 0 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink-70);
+    text-align: center;
+  }
+  .zz-care__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .zz-care__more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 26px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--rose-ink);
+  }
+  .zz-care__more .zz-arrow {
+    transition: transform var(--t-mid) var(--ease-out);
+  }
+  .zz-care__card--unsure {
+    justify-content: center;
+    background: var(--night);
+    color: var(--on-night);
+    box-shadow: none;
+  }
+  .zz-care__card--unsure .zz-care__text {
+    color: var(--on-night-60);
+  }
+  .zz-care__card--unsure .zz-care__more {
+    margin-top: 0;
+    color: #e2bdb4;
+  }
+  @media (hover: hover) {
+    .zz-care__card--unsure:hover {
+      background: #221d19;
+    }
+  }
+  .zz-care__mark {
+    align-self: center;
+    width: 76px;
+    margin-bottom: 22px;
+    animation: zz-bob 9s var(--ease-io) infinite alternate;
+  }
+  .zz-care__mark .zz-mark-seed {
+    fill: var(--on-night);
+  }
+  .zz-care__mark .zz-mark-petal {
+    fill: var(--rose);
+  }
+
+  /* ── reveal choreography ─────────────────────────────────────────
+     One card = one short story, parts overlapping: the arch opens upward, the number comes into focus,
+     the icon draws stroke by stroke, the title pulls into focus, text and tags follow, the link last.
+     Cards in a row start 140 ms apart (--d). Everything eases out; nothing bounces. */
+  .js .zz-care__card {
+    --t0: calc(var(--d, 0) * 140ms);
+    opacity: 0;
+    translate: 0 56px;
+    clip-path: inset(22% 0 0 0 round 180px 180px var(--r-l) var(--r-l));
+    transition:
+      opacity 700ms var(--ease-out) var(--t0),
+      translate 1300ms var(--ease-out) var(--t0),
+      clip-path 1300ms var(--ease-out) var(--t0),
+      transform 700ms var(--ease-out),
+      box-shadow 700ms var(--ease-out),
+      background-color 700ms var(--ease-out);
+  }
+  .js .zz-care__card.is-in {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(0 0 0 0 round 180px 180px var(--r-l) var(--r-l));
+  }
+  .js .zz-care__card > :is(.zz-care__num, .zz-care__title, .zz-care__text, .zz-care__more, .zz-care__mark) {
+    opacity: 0;
+    translate: 0 14px;
+    filter: blur(6px);
+    transition:
+      opacity 900ms var(--ease-out) calc(var(--t0) + var(--s)),
+      translate 1100ms var(--ease-out) calc(var(--t0) + var(--s)),
+      filter 900ms var(--ease-out) calc(var(--t0) + var(--s));
+  }
+  .js .zz-care__card > .zz-care__num {
+    --s: 260ms;
+  }
+  .js .zz-care__card > .zz-care__mark {
+    --s: 300ms;
+  }
+  .js .zz-care__card > .zz-care__title {
+    --s: 620ms;
+  }
+  .js .zz-care__card > .zz-care__text {
+    --s: 760ms;
+  }
+  .js .zz-care__card > .zz-care__more {
+    --s: 1180ms;
+  }
+  .js .zz-care__card.is-in > * {
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
+  }
+  .js .zz-care__tags .zz-tag {
+    opacity: 0;
+    scale: 0.86;
+    transition:
+      opacity 600ms var(--ease-out) calc(var(--t0) + 920ms + var(--k) * 80ms),
+      scale 800ms var(--ease-out) calc(var(--t0) + 920ms + var(--k) * 80ms);
+  }
+  .js .zz-care__card.is-in .zz-tag {
+    opacity: 1;
+    scale: 1;
+  }
+  /* the icon draws one stroke after another, then its rose dot settles in and breathes with the hero */
+  .js .zz-care .zz-care__card .zz-ci [pathLength] {
+    transition:
+      stroke-dashoffset 1100ms var(--ease-io) calc(var(--t0) + 380ms + var(--n, 0) * 170ms),
+      transform 450ms var(--ease-out);
+  }
+  .zz-care__card .zz-ci > :nth-child(2) {
+    --n: 1;
+  }
+  .zz-care__card .zz-ci > :nth-child(3) {
+    --n: 2;
+  }
+  .zz-care__card .zz-ci > :nth-child(4) {
+    --n: 3;
+  }
+  .zz-care__card .zz-ci > :nth-child(5) {
+    --n: 4;
+  }
+  .zz-care__card .zz-ci > :nth-child(6) {
+    --n: 5;
+  }
+  .js .zz-care .zz-care__card .zz-ci .zz-ci__dot[pathLength] {
+    opacity: 0;
+    scale: 0.3;
+    transition:
+      opacity 500ms var(--ease-out) calc(var(--t0) + 1150ms),
+      scale 900ms var(--ease-out) calc(var(--t0) + 1150ms),
+      stroke-dashoffset 1100ms var(--ease-io) calc(var(--t0) + 380ms),
+      transform 450ms var(--ease-out);
+  }
+  .js .zz-care .zz-care__card.is-in .zz-ci .zz-ci__dot[pathLength] {
+    opacity: 1;
+    scale: 1;
+    animation: zz-care-dot var(--breath) var(--ease-io) calc(var(--t0) + 2100ms) infinite;
+  }
+  @keyframes zz-care-dot {
+    0%,
+    100% {
+      fill-opacity: 1;
+    }
+    50% {
+      fill-opacity: 0.55;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .zz-care .zz-care__card,
+    .js .zz-care .zz-care__card > :is(.zz-care__num, .zz-care__title, .zz-care__text, .zz-care__more, .zz-care__mark),
+    .js .zz-care .zz-care__tags .zz-tag,
+    .js .zz-care .zz-care__card .zz-ci .zz-ci__dot[pathLength] {
+      opacity: 1;
+      translate: none;
+      scale: none;
+      filter: none;
+      clip-path: none;
+      transition: none;
+      animation: none;
+    }
+  }
+
+  @media (max-width: 1020px) {
+    .zz-care__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .zz-care__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .zz-care__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .zz-care__card {
+      border-radius: 140px 140px var(--r-l) var(--r-l);
+    }
+  }
+</style>

@@ -1,0 +1,428 @@
+/*
+ * Zuzana Vlastníková – site tokens and shared primitives (docs/BRAND.md).
+ * Palette and type are carried over from the first one-pager: cool cream paper, ink, quiet stone and one
+ * warm rose accent (Zuzka's colour, used sparingly). Section styles live in their components (prefix zz-).
+ */
+:root {
+  /* brand */
+  --cream: #f5f5f3;
+  --cream-deep: #ecebe8;
+  --paper: #ffffff;
+  --ink: #1a1a1a;
+  --stone: #b4b4b0;
+  --rose: #b0837a;
+  --night: #15120f;
+
+  /* derived */
+  --ink-70: rgb(26 26 26 / 0.72);
+  --ink-55: rgb(26 26 26 / 0.56);
+  --ink-35: rgb(26 26 26 / 0.36);
+  --hair: rgb(26 26 26 / 0.11);
+  --hair-soft: rgb(26 26 26 / 0.06);
+  --rose-ink: #8e6158; /* rose darkened for small text on cream (AA) */
+  --rose-tint: rgb(176 131 122 / 0.12);
+  --rose-glow: rgb(176 131 122 / 0.22);
+  --stone-tint: rgb(180 180 176 / 0.18);
+  --on-night: #f1efea;
+  --on-night-60: rgb(241 239 234 / 0.64);
+
+  /* type */
+  --display: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --text: 'Manrope Variable', 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+
+  /* layout */
+  --gut: clamp(20px, 5.5vw, 96px);
+  --maxw: 1280px;
+  --header-h: 76px;
+  --r-s: 10px;
+  --r-m: 18px;
+  --r-l: 28px;
+  --arch: 999px 999px var(--r-m) var(--r-m);
+
+  /* motion: calm and precise, no bounce */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.33, 0, 0.2, 1);
+  --t-fast: 180ms;
+  --t-mid: 420ms;
+  --t-slow: 900ms;
+  --breath: 11s; /* one full breath: 5.5 s in, 5.5 s out */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+::selection {
+  background: var(--rose);
+  color: var(--paper);
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+main {
+  position: relative;
+  z-index: 1;
+}
+.zz-skip {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: top var(--t-fast) var(--ease-out);
+}
+.zz-skip:focus {
+  top: 12px;
+}
+.zz-vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── layout ─────────────────────────────────────────────────── */
+.zz-wrap {
+  width: 100%;
+  max-width: calc(var(--maxw) + 2 * var(--gut));
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+.zz-section {
+  position: relative;
+  padding-block: clamp(84px, 11vw, 168px);
+}
+
+/* ── type ───────────────────────────────────────────────────── */
+.zz-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-55);
+}
+.zz-kicker::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--rose);
+  transform-origin: left;
+}
+.zz-h2 {
+  margin: 20px 0 0;
+  font-family: var(--display);
+  font-weight: 350;
+  font-optical-sizing: auto;
+  font-size: clamp(36px, 5.2vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.zz-lead {
+  max-width: 52ch;
+  margin: 22px 0 0;
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.65;
+  color: var(--ink-70);
+  text-wrap: pretty;
+}
+.zz-em {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  font-weight: 330;
+  color: var(--rose-ink);
+}
+/* the hand-drawn underline under an accent word (Heading.astro) */
+.zz-swash {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.12em;
+  width: 104%;
+  height: 0.32em;
+  overflow: visible;
+  pointer-events: none;
+}
+.zz-swash path {
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+/* drawn left to right (a clip, not a dash: the stroke is non-scaling, which breaks pathLength dashes) */
+.js .zz-swash {
+  clip-path: inset(-50% 100% -50% 0);
+  transition: clip-path 1.1s var(--ease-io) 0.55s;
+}
+.js .is-in .zz-swash {
+  clip-path: inset(-50% -2% -50% 0);
+}
+
+/* ── buttons ────────────────────────────────────────────────── */
+.zz-btn {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--t-fast) var(--ease-out),
+    background-color var(--t-mid) var(--ease-out),
+    color var(--t-mid) var(--ease-out);
+}
+/* a rose fill rising from below on hover */
+.zz-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--rose);
+  transform: translateY(101%);
+  transition: transform 520ms var(--ease-out);
+}
+.zz-btn:active {
+  transform: scale(0.97);
+}
+.zz-btn .zz-arrow {
+  transition: transform var(--t-mid) var(--ease-out);
+}
+@media (hover: hover) {
+  .zz-btn:hover::before {
+    transform: translateY(0);
+  }
+  .zz-btn:hover .zz-arrow {
+    transform: translateX(4px);
+  }
+}
+.zz-btn--ghost {
+  --bg: transparent;
+  --fg: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+.zz-btn--ghost::before {
+  background: var(--ink);
+}
+@media (hover: hover) {
+  .zz-btn--ghost:hover {
+    color: var(--paper);
+  }
+}
+.zz-btn--light {
+  --bg: var(--cream);
+  --fg: var(--ink);
+}
+.zz-btn--sm {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+.zz-btn[disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.zz-arrow {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.zz-link {
+  position: relative;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+  transition: background-size var(--t-mid) var(--ease-out);
+}
+@media (hover: hover) {
+  .zz-link:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* ── chips ──────────────────────────────────────────────────── */
+.zz-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.72);
+  box-shadow:
+    inset 0 0 0 1px var(--hair-soft),
+    0 10px 30px -12px rgb(26 26 26 / 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.zz-chip::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+.zz-tag {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--stone-tint);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-70);
+}
+
+/* ── reveal ─────────────────────────────────────────────────── */
+/* JS adds .js on <html>; without it everything is simply visible. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 900ms var(--ease-out),
+    transform 1100ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+.js [data-reveal='fade'] {
+  transform: none;
+}
+.js [data-reveal='scale'] {
+  transform: scale(0.96);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+/* cascades: parts of a revealed block arrive in turn (an animation, so it never takes over the parts'
+   own hover transitions; `backwards` hands the final state back to normal styles when done) */
+.js .zz-cascade-root:not(.is-in) .zz-cascade {
+  opacity: 0;
+}
+.js .zz-cascade-root.is-in .zz-cascade {
+  animation: zz-cascade 950ms var(--ease-out) backwards;
+  animation-delay: calc(var(--c0, 280ms) + min(var(--ci, 0), 8) * 80ms);
+}
+@keyframes zz-cascade {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    filter: blur(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .zz-cascade-root:is(.is-in, :not(.is-in)) .zz-cascade {
+    opacity: 1;
+    animation: none;
+  }
+}
+/* headings: every line rises out of its own mask */
+.zz-line {
+  display: block;
+  overflow: clip;
+  /* room for ascenders, Czech carons and descenders: the mask must not clip glyphs at tight line-heights */
+  padding: 0.18em 0.12em 0.16em;
+  margin: -0.18em -0.12em -0.16em;
+}
+.zz-line > span {
+  display: inline-block;
+}
+.js [data-lines] .zz-line > span {
+  transform: translateY(130%);
+  transition: transform 1150ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 110ms + var(--d, 0) * 90ms);
+}
+.js [data-lines].is-in .zz-line > span {
+  transform: none;
+}
+
+/* ── reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+  .js [data-reveal],
+  .js [data-lines] .zz-line > span {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* decorative loops pause off screen (scripts/site.ts) */
+.is-paused,
+.is-paused * {
+  animation-play-state: paused !important;
+}
+.zz-page {
+  position: relative;
+}

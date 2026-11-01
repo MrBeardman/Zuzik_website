@@ -1,0 +1,32 @@
+{
+  "name": "zuzik-website",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Zuzana Vlastníková – fyzioterapeutka a osobní trenérka (Astro, static pages + Node endpoint for the questionnaire)",
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "node ./dist/server/entry.mjs",
+    "format": "prettier --write src",
+    "check:format": "prettier --check src"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.1.9",
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.4.4",
+    "nodemailer": "^7.0.13"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@types/nodemailer": "^8.0.2",
+    "playwright": "^1.64.1",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}

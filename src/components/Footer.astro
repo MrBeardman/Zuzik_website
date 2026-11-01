@@ -1,0 +1,137 @@
+---
+import { pick, homeOf, type Lang } from '../i18n';
+import chrome from '../i18n/chrome.json';
+import Motif from './ui/Motif.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = pick(chrome, lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="zz-footer">
+  <div class="zz-wrap zz-footer__inner">
+    <div class="zz-footer__brand">
+      <a class="zz-footer__name" href={homeOf(lang)}>
+        <Motif kind="mark" class="zz-footer__mark" />
+        {c.name}
+      </a>
+      <p class="zz-footer__claim">{c.footer}</p>
+    </div>
+    <nav class="zz-footer__nav" aria-label="Menu">
+      {c.nav.map((n) => (
+        <a class="zz-link" href={n.href}>
+          {n.label}
+        </a>
+      ))}
+    </nav>
+    <div class="zz-footer__contact">
+      <a class="zz-link" href={c.phoneHref}>
+        {c.phone}
+      </a>
+      <a class="zz-link" href={`mailto:${c.email}`}>
+        {c.email}
+      </a>
+      <a class="zz-link" href={c.instagramHref} target="_blank" rel="noopener">
+        {c.instagram}
+      </a>
+    </div>
+  </div>
+  <div class="zz-wrap zz-footer__base">
+    <span>
+      © {year} {c.name}. {c.rights}
+    </span>
+    <span>Movement Specialist</span>
+  </div>
+</footer>
+
+<style is:global>
+  .zz-footer {
+    position: relative;
+    z-index: 1;
+    background: var(--night);
+    color: var(--on-night);
+    border-radius: var(--r-l) var(--r-l) 0 0;
+    padding-top: clamp(56px, 7vw, 96px);
+    overflow: clip;
+  }
+  .zz-footer__inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+  }
+  .zz-footer__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--display);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 350;
+    text-decoration: none;
+  }
+  .zz-footer__mark {
+    width: 44px;
+    height: 44px;
+  }
+  .zz-footer__mark .zz-mark-seed {
+    fill: var(--on-night);
+  }
+  .zz-footer__mark .zz-mark-petal {
+    fill: var(--rose);
+  }
+  .zz-footer__claim {
+    max-width: 36ch;
+    margin: 14px 0 0;
+    color: var(--on-night-60);
+  }
+  .zz-footer__nav,
+  .zz-footer__contact {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    font-size: 15px;
+  }
+  .zz-footer__nav a,
+  .zz-footer__contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    justify-self: start;
+    text-decoration: none;
+    color: var(--on-night-60);
+    transition: color var(--t-fast);
+  }
+  @media (hover: hover) {
+    .zz-footer__nav a:hover,
+    .zz-footer__contact a:hover {
+      color: var(--on-night);
+    }
+  }
+  .zz-footer__base {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: clamp(48px, 6vw, 80px);
+    padding-block: 26px calc(26px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    font-size: 13px;
+    color: var(--on-night-60);
+  }
+  @media (max-width: 760px) {
+    .zz-footer__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+    .zz-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 600px) {
+    .zz-footer__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+  }
+</style>

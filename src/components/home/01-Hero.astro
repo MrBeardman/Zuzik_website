@@ -1,0 +1,350 @@
+---
+/**
+ * Hero: one focal point, the arch portrait (Zuzka's signature shape from the first site), breathing.
+ * A thin ring around the arch expands and settles on an 11 s breath (5.5 s in, 5.5 s out) and the small
+ * label beside it reads "nádech / výdech" in sync. Three credential chips float slowly around the arch.
+ */
+import { pick, type Lang } from '../../i18n';
+import home from '../../i18n/home.json';
+import Heading from '../ui/Heading.astro';
+import Photo from '../ui/Photo.astro';
+import Arrow from '../ui/Arrow.astro';
+import Motif from '../ui/Motif.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = pick(home, lang).hero;
+---
+
+<section class="zz-hero" data-section>
+  <div class="zz-wrap zz-hero__grid">
+    <div class="zz-hero__text">
+      <p class="zz-kicker" data-reveal="fade">
+        {t.eyebrow}
+      </p>
+      <Heading as="h1" class="zz-hero__title" text={t.title} d={1} />
+      <p class="zz-lead zz-hero__lead" data-reveal style="--d:5">
+        {t.lead}
+      </p>
+      <div class="zz-hero__actions" data-reveal style="--d:6">
+        <a class="zz-btn" href="#zacit">
+          {t.cta} <Arrow />
+        </a>
+        <a class="zz-btn zz-btn--ghost" href="#pro-koho">
+          {t.cta2}
+        </a>
+      </div>
+      <p class="zz-hero__note" data-reveal="fade" style="--d:8">
+        <span class="zz-hero__dot" aria-hidden="true"></span>
+        {t.note}
+      </p>
+    </div>
+
+    <div class="zz-hero__art" data-loop>
+      <div class="zz-hero__breath" aria-hidden="true">
+        <span class="zz-hero__ring zz-hero__ring--1"></span>
+        <span class="zz-hero__ring zz-hero__ring--2"></span>
+      </div>
+      <Motif kind="petal" class="zz-hero__petal" />
+      <Motif kind="blade" class="zz-hero__blade" />
+      <div class="zz-hero__frame" data-reveal="scale" style="--d:2">
+        <Photo
+          label={t.photo}
+          tone="warm"
+          eager
+          motif="seed"
+          class="zz-hero__photo"
+          src="/img/zuzi-hands-on-hips.webp"
+          alt="Zuzana Vlastníková"
+          cutout
+        />
+      </div>
+      <p class="zz-hero__breathe" aria-hidden="true">
+        <span>{t.breath[0]}</span>
+        <span>{t.breath[1]}</span>
+      </p>
+      {t.chips.map((chip, i) => (
+        <span class={`zz-chip zz-hero__chip zz-hero__chip--${i + 1}`} data-reveal="fade" style={`--d:${7 + i}`}>
+          {chip}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .zz-hero {
+    padding-top: calc(var(--header-h) + clamp(28px, 6vw, 80px));
+    padding-bottom: clamp(64px, 8vw, 120px);
+    min-height: min(100svh, 980px);
+    display: flex;
+    align-items: center;
+  }
+  .zz-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+  }
+  .zz-hero__title {
+    margin: 26px 0 0;
+    font-family: var(--display);
+    font-weight: 320;
+    font-size: clamp(54px, 8.2vw, 124px);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+  }
+  .zz-hero__title .zz-line:nth-child(2) {
+    padding-left: 0.5em;
+  }
+  .zz-hero__lead {
+    max-width: 46ch;
+    margin-top: 32px;
+  }
+  .zz-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+  }
+  .zz-hero__note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-55);
+  }
+  .zz-hero__dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rose);
+  }
+  .zz-hero__dot::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid var(--rose);
+    animation: zz-ping 2.8s var(--ease-out) infinite;
+  }
+  @keyframes zz-ping {
+    from {
+      transform: scale(0.4);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+
+  /* the art */
+  .zz-hero__art {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 470px);
+    aspect-ratio: 0.78;
+  }
+  .zz-hero__frame {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--arch);
+    box-shadow:
+      0 40px 80px -40px rgb(60 40 30 / 0.45),
+      0 0 0 1.5px var(--rose);
+  }
+  .zz-hero__photo {
+    position: absolute;
+    inset: 10px;
+  }
+  .zz-hero__breath {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .zz-hero__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--arch);
+    border: 1px solid var(--rose);
+    opacity: 0;
+    animation: zz-breath var(--breath) var(--ease-io) infinite;
+  }
+  .zz-hero__ring--2 {
+    border-color: var(--stone);
+    animation-delay: calc(var(--breath) * -0.12);
+  }
+  @keyframes zz-breath {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.09, 1.07);
+      opacity: 0.55;
+    }
+  }
+  .zz-hero__breathe {
+    position: absolute;
+    left: -36px;
+    top: 26%;
+    margin: 0;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose-ink);
+    display: grid;
+  }
+  .zz-hero__breathe span {
+    grid-area: 1 / 1;
+    animation: zz-word-in var(--breath) var(--ease-io) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zz-hero__breathe span {
+      animation: none;
+    }
+    .zz-hero__breathe span + span {
+      opacity: 0;
+    }
+  }
+  .zz-hero__breathe span + span {
+    animation-name: zz-word-out;
+  }
+  @keyframes zz-word-in {
+    0%,
+    45%,
+    100% {
+      opacity: 0;
+    }
+    5%,
+    40% {
+      opacity: 1;
+    }
+  }
+  @keyframes zz-word-out {
+    0%,
+    50%,
+    95%,
+    100% {
+      opacity: 0;
+    }
+    55%,
+    90% {
+      opacity: 1;
+    }
+  }
+  .zz-hero__petal {
+    position: absolute;
+    right: -14%;
+    top: -9%;
+    width: 46%;
+    fill: var(--rose);
+    opacity: 0.85;
+    animation: zz-petal 16s var(--ease-io) infinite alternate;
+    transform-origin: 75% 25%;
+  }
+  @keyframes zz-petal {
+    from {
+      transform: rotate(-6deg) translate(0, 0);
+    }
+    to {
+      transform: rotate(8deg) translate(-10px, 12px);
+    }
+  }
+  .zz-hero__blade {
+    position: absolute;
+    left: -36%;
+    bottom: -4%;
+    width: 30%;
+    fill: var(--stone);
+    opacity: 0.45;
+    rotate: -28deg;
+    animation: zz-bob 18s var(--ease-io) -4s infinite alternate;
+  }
+  .zz-hero__chip {
+    position: absolute;
+    z-index: 2;
+  }
+  /* chips sit inside the photo field, on empty background, clear of every frame stroke */
+  .zz-hero__chip--1 {
+    left: 13%;
+    top: 25%;
+    animation: zz-chip 9s var(--ease-io) infinite alternate;
+  }
+  .zz-hero__chip--2 {
+    right: 13%;
+    top: 19%;
+    animation: zz-chip 11s var(--ease-io) -3s infinite alternate-reverse;
+  }
+  .zz-hero__chip--3 {
+    left: 50%;
+    bottom: 7%;
+    margin-left: -6em;
+    animation: zz-chip 10s var(--ease-io) -6s infinite alternate;
+  }
+  @keyframes zz-chip {
+    from {
+      translate: 0 -7px;
+    }
+    to {
+      translate: 0 7px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .zz-hero {
+      min-height: 0;
+    }
+    .zz-hero__blade {
+      display: none;
+    }
+    .zz-hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .zz-hero__art {
+      width: min(78%, 400px);
+      margin-top: 24px;
+    }
+  }
+  @media (max-width: 560px) {
+    .zz-hero__chip {
+      font-size: 12px;
+    }
+    /* phones: the field is narrow, so the chips stack over the lower half, clear of the face, and hold
+       still (floating in opposite phases would bring them within touching distance) */
+    .zz-hero__chip {
+      animation: none;
+    }
+    .zz-hero__chip--1 {
+      top: auto;
+      left: 6%;
+      bottom: 36%;
+    }
+    .zz-hero__chip--2 {
+      top: auto;
+      right: 6%;
+      bottom: 20%;
+    }
+    .zz-hero__chip--3 {
+      bottom: 6%;
+    }
+    .zz-hero__petal {
+      right: -10%;
+      top: -15%;
+      width: 30%;
+    }
+    .zz-hero__breathe {
+      left: -34px;
+    }
+  }
+</style>

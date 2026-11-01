@@ -1,0 +1,134 @@
+---
+/** Reviews (placeholder lorem ipsum until real quotes arrive, Nov 2026). Note cards with a drawn quote mark. */
+import { pick, type Lang } from '../../i18n';
+import home from '../../i18n/home.json';
+import Heading from '../ui/Heading.astro';
+import Kicker from '../ui/Kicker.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = pick(home, lang).reviews;
+---
+
+<section class="zz-section zz-rev" data-section>
+  <div class="zz-wrap">
+    <div class="zz-rev__head">
+      <Kicker text={t.kicker} />
+      <Heading text={t.title} />
+      <p class="zz-rev__note" data-reveal="fade">
+        {t.note}
+      </p>
+    </div>
+    <div class="zz-rev__grid">
+      {t.items.map((r, i) => (
+        <figure class="zz-rev__card" data-reveal style={`--d:${i};--tilt:${[-1.2, 0.8, -0.4][i]}deg`} data-inview>
+          <svg class="zz-rev__mark" viewBox="0 0 48 36" aria-hidden="true">
+            <path
+              pathLength="1"
+              d="M4 32c0-12 4-22 14-28M8 22c4-1 8 1 9 5s-2 7-6 7-7-3-7-7M26 32c0-12 4-22 14-28M30 22c4-1 8 1 9 5s-2 7-6 7-7-3-7-7"
+            />
+          </svg>
+          <blockquote>{r.quote}</blockquote>
+          <figcaption>
+            <span class="zz-rev__avatar" aria-hidden="true">
+              {r.name[0]}
+            </span>
+            <span>
+              <strong>{r.name}</strong>
+              <span class="zz-rev__tag">{r.tag}</span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .zz-rev__head {
+    max-width: 720px;
+  }
+  .zz-rev__note {
+    display: inline-block;
+    margin: 22px 0 0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px dashed var(--stone);
+    font-size: 13px;
+    color: var(--ink-55);
+  }
+  .zz-rev__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: clamp(44px, 6vw, 72px);
+  }
+  .zz-rev__card {
+    margin: 0;
+    padding: 30px 30px 26px;
+    border-radius: var(--r-l);
+    background: var(--paper);
+    box-shadow: 0 30px 60px -45px rgb(60 40 30 / 0.4);
+    rotate: var(--tilt);
+    transition: rotate 800ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .zz-rev__card:hover {
+      rotate: 0deg;
+    }
+  }
+  .zz-rev__mark {
+    width: 44px;
+    fill: none;
+    stroke: var(--rose);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+  .js .zz-rev__mark path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.6s var(--ease-io) 0.3s;
+  }
+  .js .is-in .zz-rev__mark path {
+    stroke-dashoffset: 0;
+  }
+  .zz-rev__card blockquote {
+    margin: 18px 0 0;
+    font-family: var(--display);
+    font-size: clamp(20px, 1.7vw, 23px);
+    font-weight: 350;
+    line-height: 1.4;
+  }
+  .zz-rev__card figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+    font-size: 14px;
+  }
+  .zz-rev__avatar {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--rose-tint);
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--rose-ink);
+  }
+  .zz-rev__card figcaption > span:last-child {
+    display: grid;
+  }
+  .zz-rev__tag {
+    color: var(--ink-55);
+  }
+  @media (max-width: 900px) {
+    .zz-rev__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

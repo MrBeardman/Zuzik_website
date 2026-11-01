@@ -1,0 +1,119 @@
+---
+/**
+ * Line icons for the five situations, drawn on reveal (stroke-dashoffset via pathLength=1) and gently
+ * moving on card hover. mama = embrace around a small circle, onco = awareness ribbon, pain = spine,
+ * rehab = a bending joint, strong = kettlebell.
+ */
+interface Props {
+  id: string;
+  class?: string;
+}
+const { id, class: cls } = Astro.props;
+---
+
+<svg class:list={['zz-ci', `zz-ci--${id}`, cls]} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  {id === 'mama' && (
+    <>
+      <path pathLength="1" d="M14 44c-4-10 0-24 12-28 10-3 20 2 23 11" />
+      <path pathLength="1" d="M50 22c4 10 0 24-12 28-10 3-20-2-23-11" />
+      <circle class="zz-ci__dot" cx="32" cy="33" r="6.5" pathLength="1" />
+    </>
+  )}
+  {id === 'onco' && (
+    <>
+      <path pathLength="1" d="M32 33c-6-6-10-11-10-17a10 10 0 0 1 20 0c0 6-4 11-10 17Z" />
+      <path pathLength="1" d="M32 33 18 54M32 33l14 21" />
+      <circle class="zz-ci__dot" cx="32" cy="15" r="2" />
+    </>
+  )}
+  {id === 'pain' && (
+    <>
+      <path pathLength="1" d="M30 8c6 8 6 14 2 20s-4 14 2 20 4 10 0 10" />
+      <rect class="zz-ci__v" x="25" y="12" width="12" height="6" rx="3" pathLength="1" />
+      <rect class="zz-ci__v" x="23" y="24" width="12" height="6" rx="3" pathLength="1" />
+      <rect class="zz-ci__v" x="25" y="36" width="12" height="6" rx="3" pathLength="1" />
+      <rect class="zz-ci__v" x="28" y="48" width="11" height="6" rx="3" pathLength="1" />
+    </>
+  )}
+  {id === 'rehab' && (
+    <>
+      <path class="zz-ci__arm" pathLength="1" d="M12 16 30 34" />
+      <path class="zz-ci__arm2" pathLength="1" d="M34 38 52 50" />
+      <circle class="zz-ci__dot" cx="32" cy="36" r="5" pathLength="1" />
+      <path pathLength="1" d="M42 22a16 16 0 0 1 4 12" stroke-dasharray="2 4" />
+    </>
+  )}
+  {id === 'strong' && (
+    <>
+      <path pathLength="1" d="M24 24a8 8 0 1 1 16 0" />
+      <path pathLength="1" d="M20 24h24" />
+      <path pathLength="1" d="M18 30c-2 6-2 14 3 19 3 3 7 5 11 5s8-2 11-5c5-5 5-13 3-19l-2-6H20Z" />
+      <circle class="zz-ci__dot" cx="32" cy="40" r="3" />
+    </>
+  )}
+</svg>
+
+<style is:global>
+  .zz-ci {
+    width: 64px;
+    height: 64px;
+    overflow: visible;
+  }
+  .zz-ci :is(path, circle, rect) {
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .zz-ci .zz-ci__dot {
+    fill: var(--rose);
+    stroke: var(--rose);
+  }
+  .js .zz-ci [pathLength] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.6s var(--ease-io);
+  }
+  .js .zz-ci [pathLength][stroke-dasharray] {
+    stroke-dasharray: 0.04 0.06;
+  }
+  .js .is-in .zz-ci [pathLength] {
+    stroke-dashoffset: 0;
+  }
+  .zz-ci .zz-ci__dot,
+  .zz-ci .zz-ci__v,
+  .zz-ci .zz-ci__arm2 {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 450ms var(--ease-out);
+  }
+  /* these also draw on reveal: list both, or the draw rule above drops the hover transition and they jump */
+  .js .zz-ci :is(.zz-ci__dot, .zz-ci__v, .zz-ci__arm2)[pathLength] {
+    transition:
+      stroke-dashoffset 1.6s var(--ease-io),
+      transform 450ms var(--ease-out);
+  }
+  .zz-ci__arm2 {
+    transform-origin: 0% 0% !important;
+  }
+  @media (hover: hover) {
+    :is(a, article):hover .zz-ci--mama .zz-ci__dot {
+      transform: scale(1.25);
+    }
+    :is(a, article):hover .zz-ci--onco .zz-ci__dot {
+      transform: translateY(-3px);
+    }
+    :is(a, article):hover .zz-ci--pain .zz-ci__v:nth-of-type(odd) {
+      transform: translateX(2px);
+    }
+    :is(a, article):hover .zz-ci--pain .zz-ci__v:nth-of-type(even) {
+      transform: translateX(-2px);
+    }
+    :is(a, article):hover .zz-ci--rehab .zz-ci__arm2 {
+      transform: rotate(-24deg);
+    }
+    :is(a, article):hover .zz-ci--strong .zz-ci__dot {
+      transform: scale(1.4);
+    }
+  }
+</style>

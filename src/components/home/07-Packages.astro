@@ -1,0 +1,294 @@
+---
+/**
+ * "Vyber si své tempo." – the free consultation as a wide arch-ended banner, then the three monthly
+ * packages. Prices are Zuzka's (first site). The best-value card carries a slow rose sheen.
+ */
+import { pick, type Lang } from '../../i18n';
+import home from '../../i18n/home.json';
+import Heading from '../ui/Heading.astro';
+import Kicker from '../ui/Kicker.astro';
+import Arrow from '../ui/Arrow.astro';
+import Motif from '../ui/Motif.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = pick(home, lang).packages;
+const n = (v: number) => new Intl.NumberFormat(lang === 'cs' ? 'cs-CZ' : 'en-GB').format(v).replace(/,/g, ' ');
+const paces = [1, 2, 3];
+---
+
+<section class="zz-section zz-pack" id="balicky" data-section>
+  <div class="zz-wrap">
+    <div class="zz-pack__head">
+      <div>
+        <Kicker text={t.kicker} />
+        <Heading text={t.title} />
+      </div>
+      <p class="zz-lead" data-reveal style="--d:2">
+        {t.lead}
+      </p>
+    </div>
+
+    <div class="zz-pack__free zz-cascade-root" data-reveal>
+      <Motif kind="seed" class="zz-pack__free-deco" />
+      <div>
+        <h3 class="zz-pack__free-title zz-cascade" style="--ci:0">
+          {t.free.title}
+        </h3>
+        <p class="zz-pack__free-text zz-cascade" style="--ci:1">
+          {t.free.text}
+        </p>
+      </div>
+      <a class="zz-btn zz-btn--light zz-cascade" style="--ci:3" href="#zacit">
+        {t.free.cta} <Arrow />
+      </a>
+    </div>
+
+    <div class="zz-pack__grid">
+      {t.tiers.map((tier, i) => (
+        <article
+          data-loop
+          class:list={['zz-tier', { 'zz-tier--best': 'best' in tier && tier.best }]}
+          data-reveal
+          style={`--d:${i}`}
+        >
+          {'best' in tier && tier.best && <span class="zz-tier__badge">{t.best}</span>}
+          <span class="zz-tier__pace" aria-hidden="true">
+            {Array.from({ length: 3 }, (_, k) => (
+              <span class:list={{ 'is-on': k < paces[i] }} />
+            ))}
+          </span>
+          <h3 class="zz-tier__title">{tier.title}</h3>
+          <p class="zz-tier__meta">{tier.meta}</p>
+          <p class="zz-tier__price">
+            <span class="zz-tier__amount">{n(tier.lesson)}</span>
+            <span class="zz-tier__unit">{t.perLesson}</span>
+          </p>
+          <p class="zz-tier__month">
+            <strong>{n(tier.month)}</strong> {t.perMonth}
+          </p>
+          <p class="zz-tier__addon">
+            {t.addonLabel}{' '}
+            <strong>
+              +{n(tier.addon)} {t.currency}
+            </strong>
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <p class="zz-pack__addon" data-reveal="fade">
+      <span class="zz-tag">{t.addon.tag}</span>
+      <strong>{t.addon.title}</strong>
+      <span>{t.addon.text}</span>
+    </p>
+  </div>
+</section>
+
+<style is:global>
+  .zz-pack__head {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 24px 64px;
+    align-items: end;
+  }
+  .zz-pack__head .zz-lead {
+    margin: 0;
+  }
+  .zz-pack__free {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 40px;
+    margin-top: clamp(44px, 6vw, 72px);
+    padding: clamp(28px, 4vw, 44px) clamp(28px, 5vw, 64px);
+    border-radius: 999px;
+    background: var(--night);
+    color: var(--on-night);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .zz-pack__free-deco {
+    position: absolute;
+    right: 22%;
+    top: -50%;
+  }
+  @media (max-width: 980px) {
+    .zz-pack__free-deco {
+      right: -60px;
+      top: auto;
+      bottom: -90px;
+    }
+  }
+  .zz-pack__free-deco {
+    z-index: -1;
+    width: 260px;
+    fill: rgb(176 131 122 / 0.22);
+    animation: zz-sway 14s var(--ease-io) infinite alternate;
+  }
+  .zz-pack__free-title {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 350;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+  }
+  .zz-pack__free-text {
+    margin: 8px 0 0;
+    color: var(--on-night-60);
+  }
+  .zz-pack__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .zz-tier {
+    position: relative;
+    padding: 34px 32px 30px;
+    border-radius: var(--r-l);
+    background: rgb(255 255 255 / 0.7);
+    box-shadow:
+      inset 0 0 0 1px var(--hair-soft),
+      0 30px 60px -48px rgb(60 40 30 / 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow: clip;
+    isolation: isolate;
+    transition: transform 700ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .zz-tier:hover {
+      transform: translateY(-5px);
+    }
+  }
+  .zz-tier--best {
+    box-shadow:
+      inset 0 0 0 1.5px var(--rose),
+      0 40px 70px -45px rgb(176 131 122 / 0.6);
+  }
+  /* a slow light sweep across the best-value card every few seconds */
+  .zz-tier--best::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(176 131 122 / 0.1) 45%,
+      rgb(255 255 255 / 0.6) 50%,
+      rgb(176 131 122 / 0.1) 55%,
+      transparent 70%
+    );
+    translate: -100% 0;
+    animation: zz-sweep 7s var(--ease-io) 1.5s infinite;
+  }
+  @keyframes zz-sweep {
+    0% {
+      translate: -100% 0;
+    }
+    40%,
+    100% {
+      translate: 100% 0;
+    }
+  }
+  .zz-tier__badge {
+    position: absolute;
+    right: 22px;
+    top: 22px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--rose);
+    color: var(--paper);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .zz-tier__pace {
+    display: flex;
+    gap: 5px;
+  }
+  .zz-tier__pace span {
+    width: 22px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--stone-tint);
+  }
+  .zz-tier__pace .is-on {
+    background: var(--rose);
+  }
+  .zz-tier__title {
+    margin: 22px 0 0;
+    font-family: var(--display);
+    font-weight: 380;
+    font-size: clamp(28px, 2.6vw, 36px);
+    line-height: 1.08;
+  }
+  .zz-tier__meta {
+    margin: 8px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-55);
+  }
+  .zz-tier__price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 32px 0 0;
+  }
+  .zz-tier__amount {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(56px, 5.4vw, 76px);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+  .zz-tier__unit {
+    font-size: 14px;
+    color: var(--ink-55);
+  }
+  .zz-tier__month {
+    margin: 12px 0 0;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--hair-soft);
+    color: var(--ink-70);
+  }
+  .zz-tier__addon {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: var(--ink-55);
+  }
+  .zz-tier__addon strong {
+    color: var(--rose-ink);
+  }
+  .zz-pack__addon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin: 26px 0 0;
+    font-size: 15px;
+    color: var(--ink-70);
+  }
+  .zz-pack__addon strong {
+    color: var(--ink);
+  }
+  @media (max-width: 980px) {
+    .zz-pack__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .zz-pack__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .zz-pack__free {
+      flex-direction: column;
+      align-items: flex-start;
+      border-radius: 120px 120px var(--r-l) var(--r-l);
+      padding-top: 104px;
+      text-align: left;
+    }
+  }
+</style>

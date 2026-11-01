@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { pick, type Lang } from '../i18n';
+import home from '../i18n/home.json';
+import Hero from '../components/home/01-Hero.astro';
+import Creds from '../components/home/02-Creds.astro';
+import Care from '../components/home/03-Care.astro';
+import Why from '../components/home/04-Why.astro';
+import About from '../components/home/05-About.astro';
+import Process from '../components/home/06-Process.astro';
+import Packages from '../components/home/07-Packages.astro';
+import Reviews from '../components/home/08-Reviews.astro';
+import Start from '../components/home/09-Start.astro';
+import Contact from '../components/home/10-Contact.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = pick(home, lang);
+---
+
+<Base lang={lang} title={t.meta.title} description={t.meta.description} alternates={{ cs: '/', en: '/en/' }}>
+  <Hero lang={lang} />
+  <Creds lang={lang} />
+  <Care lang={lang} />
+  <Why lang={lang} />
+  <About lang={lang} />
+  <Process lang={lang} />
+  <Packages lang={lang} />
+  <Reviews lang={lang} />
+  <Start lang={lang} />
+  <Contact lang={lang} />
+</Base>

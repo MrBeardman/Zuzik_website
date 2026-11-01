@@ -1,0 +1,39 @@
+---
+/**
+ * A display heading. `text` is one string or an array of lines; *stars* mark the accent word (italic rose
+ * with a hand-drawn underline). Every line rises out of its own mask when the heading scrolls into view.
+ */
+import { parts } from '../../i18n';
+
+interface Props {
+  text: string | string[];
+  as?: 'h1' | 'h2' | 'h3';
+  class?: string;
+  /** reveal delay step (×90 ms) */
+  d?: number;
+  id?: string;
+}
+const { text, as: Tag = 'h2', class: cls = 'zz-h2', d = 0, id } = Astro.props;
+const lines = Array.isArray(text) ? text : [text];
+---
+
+<Tag class={cls} data-lines style={d ? `--d:${d}` : undefined} id={id}>
+  {lines.map((line, i) => (
+    <span class="zz-line" style={`--i:${i}`}>
+      <span>
+        {parts(line).map((p) =>
+          p.em ? (
+            <em class="zz-em">
+              {p.text}
+              <svg class="zz-swash" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+                <path pathLength="1" d="M2 6.5 C 18 2.5, 34 8.5, 52 5.2 S 84 2.8, 98 5.6" />
+              </svg>
+            </em>
+          ) : (
+            p.text
+          ),
+        )}
+      </span>
+    </span>
+  ))}
+</Tag>
